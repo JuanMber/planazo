@@ -1,4 +1,44 @@
-"""Dated family programmes reviewed against the organisers."""
+"""Public play areas and dated local programmes checked against the organisers."""
+import json
+from urllib.request import urlopen
+
+MAPS = {
+    'valencia': 'https://geoportal.valencia.es/server/rest/services/OPENDATA/MedioAmbiente/MapServer/166',
+    'donostia': 'https://www.donostia.eus/geozerbitzuak/rest/services/ext/HERRITARRENTZAKO_ZERBITZUAK/MapServer/15',
+}
+
+
+def playgrounds():
+    result = {}
+    for city, service in MAPS.items():
+        try:
+            url = service + '/query?where=1=1&outFields=*&outSR=4326&f=geojson'
+            with urlopen(url, timeout=25) as response:
+                features = json.load(response)['features']
+            places = {}
+            for feature in features:
+                data = feature['properties']
+                if city == 'valencia':
+                    if data.get('tipo') != 'Juegos Infantiles':
+                        continue
+                    name, location = data['jardin'], data['barrio']
+                else:
+                    if data.get('MotaHJ') != 'Publikoa' or not data.get('KopuruaHJ'):
+                        continue
+                    name, location = data['IzenHJ'], data['IzenKalea']
+                if not name or not feature.get('geometry'):
+                    continue
+                lon, lat = feature['geometry']['coordinates'][:2]
+                if not (37 < lat < 44 and -3 < lon < 0):
+                    continue
+                places[round(lat, 5), round(lon, 5)] = dict(
+                    title=name.strip(), venue=location or '', lat=round(lat, 6), lon=round(lon, 6))
+            result[city] = list(places.values())
+            print(city, 'zonas de juego', len(places))
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            print(city, 'mapa sin verificar', error)
+    return result
+
 
 VAL = 'https://www.valencia.es/cas/agenda-de-la-ciudad/-/content/'
 MUSEUMS = VAL + 'navidad-en-los-museos-municipales-26-27'
@@ -76,6 +116,8 @@ def programme(city, today):
             add('ruta-'+place,'Ruta teatralizada por '+place,place,TOURISM,[day],time,
                 'Ruta familiar en '+lang+'. El punto de encuentro se confirma al inscribirse. Máximo cuatro personas por correo.',OUT,'park',booking=True)
     else:
+        add('arcco','Fotomatón de Navidad','Centro Comercial ARCCO',GABONAK,[2],'17:00',
+            'Hasta las 19:30. Entrada libre hasta completar aforo.',img='king')
         add('amarra','Amarru · Magia con Tor','Haurtxoko Intxaurrondo',GABONAK,[2],'17:00',
             'De infantil de 5 años a 5.º de primaria. Inscripción hasta el 30 de diciembre a las 16 h. Después consulta posibles vacantes.',SHOW,'show',5,11,None,True)
         add('codigo','Programación con puzles','Haurtxoko Amara',GABONAK,[29,30,2,5],'09:30',
@@ -90,6 +132,8 @@ def programme(city, today):
         dates = [29,30,31,1,2,3,4,5,6]
         add('noria','Noria de La Concha','Alderdi Eder',CHRISTMAS,[29,30,31,*range(1,22)],'',
             'Vistas de la bahía desde la noria de 32 metros. Comprueba horarios y restricciones de acceso.',OUT,'coast',price=None)
+        add('mercado','Mercado de Navidad','Plaza Ramón María Labayen',CHRISTMAS,dates,'',
+            'Paseo por las casetas del mercado. Las compras y atracciones se pagan aparte.',OUT,'king')
         add('trineo','Descenso en trineo','Paseo de Francia',CHRISTMAS,dates,'',
             'Zona infantil del mercado navideño. Consulta horarios, tarifas y requisitos antes de acudir.',OUT,'play',price=None)
         add('arbol','El árbol de bolas','Plaza Cervantes',CHRISTMAS,dates,'',
