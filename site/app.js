@@ -1,0 +1,147 @@
+const $=q=>document.querySelector(q), modal=$('dialog')
+const icon=n=>`<svg aria-hidden="true"><use href="icons.svg#${n}"/></svg>`
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const read=(k,d)=>JSON.parse(localStorage.getItem('planazo-'+k))??d
+const write=(k,v)=>localStorage.setItem('planazo-'+k,JSON.stringify(v))
+const nav=['Explorar','Guardados','Historial'], windows=['Hoy','Este finde','Próxima semana','Puentes y vacaciones']
+const cats=['Aire libre y naturaleza','Cine y espectáculos','Museos y talleres','Animales','Deporte','Gratis']
+const icons=['trees','drama','palette','paw-print','bike','ticket']
+const localNow=()=>new Date().toLocaleString('sv-SE',{timeZone:'Europe/Madrid'})
+const today=localNow().slice(0,10), date=d=>new Date(d+'T12:00Z'), iso=d=>d.toISOString().slice(0,10)
+const shift=(day,n)=>iso(new Date(+date(day)+86400000*n))
+const fmt=(d,options)=>date(d).toLocaleDateString('es',{...options,timeZone:'UTC'})
+const week=(date(today).getUTCDay()+6)%7
+const sat=shift(today,5-week+(week===6&&localNow().slice(11,13)>=19?7:0))
+let ranges=[[today,today],[sat,shift(sat,1)],[shift(today,7-week),shift(today,13-week)],[today,shift(today,14)]]
+let ages=read('ages',[7]),saved=read('saved',{}),visited=read('visited',{}),filters={},tab=0,win=1,expanded=-1,db,all=[],visible=[]
+const parkUrl='https://www.esmadrid.com/informacion-turistica/'
+function permanent(){
+ const [start,end]=ranges[win]
+ const parks=[
+ ['rio','Toboganes de Madrid Río','Arganzuela','play','madrid-rio',40.396,-3.708,'Recorred las zonas infantiles junto al río. Hay toboganes, columpios y caminos para pasear.'],
+ ['lago','Ruta por la Casa de Campo','Lago de la Casa de Campo','trees','casa-de-campo',40.417,-3.735,'Dad una vuelta al lago y buscad el embarcadero. Podéis llegar en metro hasta Lago.'],
+ ['retiro','Paseo por El Retiro','Estanque Grande','park','parque-del-retiro',40.417,-3.684,'Pasead por los jardines hasta el Estanque Grande. Las barcas se pagan aparte.'],
+ ['bici','En bici por Madrid Río','Puente de Segovia','bike','madrid-rio',40.414,-3.721,'Ruta libre junto al río con vuestras propias bicis.']
+ ].map(([id,title,venue,img,path,lat,lon,desc])=>({id,title,venue,img,link:parkUrl+path,lat,lon,desc,cat:cats[id==='bici'?4:0],lo:0,hi:17,price:0,outside:true,flex:true,day:start,end,walk:true}))
+ let open=start
+ while(open<=end&&(date(open).getUTCDay()===1||['01-01','01-06','05-01','12-25'].includes(open.slice(5))))open=shift(open,1)
+ if(open<=end)parks.push({id:'museo',title:'Museo de Ciencias Naturales',venue:'Paseo de la Castellana',img:'animals',cat:cats[2],day:open,time:'10:00',lo:0,hi:17,price:14+3.5*ages.filter(a=>a>=4).length,lat:40.44,lon:-3.69,walk:true,link:'https://www.mncn.csic.es/es/visitanos/localizacion-y-horario',desc:'Descubrid fósiles y animales. Hora sugerida. Estimación para dos adultos a 7 € y menores desde 4 años a 3,50 €. Consultad excepciones y descuentos.'})
+ return parks
+}
+const dist=p=>p.lat&&p.lon?Math.hypot((p.lat-40.417)*111,(p.lon+3.704)*85):null
+const km=p=>dist(p)==null?'':dist(p).toFixed(1).replace('.',',')+' km'
+const age=p=>p.lo?(p.hi===17?p.lo+'+ años':p.lo+'–'+p.hi+' años'):'Familiar'
+const when=p=>p.flex?(p.day===p.end?fmt(p.day,{day:'numeric',month:'short'}):fmt(p.day,{day:'numeric',month:'short'})+' – '+fmt(p.end,{day:'numeric',month:'short'}))+' · A tu aire':fmt(p.day,{weekday:'short',day:'numeric',month:'short'}).replace(/^./,a=>a.toUpperCase())+' · '+(p.time||'Ver horario')
+const price=p=>p.price===0?'Gratis':p.price==null?'Consultar':p.price.toLocaleString('es')+' € / familia'
+function match(p){
+ const f=filters,[a,b]=ranges[win]
+ return p.day>=a&&p.day<=b&&p.day>=today&&!(p.day===today&&p.time&&p.time<localNow().slice(11,16)&&p.id!=='museo')&&ages.every(n=>n>=p.lo&&n<=p.hi)
+ &&(!+f.hour||p.flex||p.time&&(+f.hour===1?p.time<'14:00':p.time>='16:30'))
+ &&(!+f.zone||!!p.outside===(+f.zone===1))
+ &&(!+f.cost||p.price!=null&&p.price<=[0,0,20,40][f.cost])
+ &&(!+f.distance||dist(p)!=null&&dist(p)<=[0,2,5,10][f.distance])
+ &&(!f.walk||p.walk)&&(!f.free||p.flex)
+}
+const priority=['50149587','rio','50513166','lago','retiro','50492785','50477223','50487204','50486477','museo']
+const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):30
+function go(n){tab=n;expanded=-1;render();window.scrollTo(0,0)}
+function change(i){if(i===3)return holiday();win=i;go(0)}
+function render(){
+ $('nav').innerHTML=nav.map((v,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})">${icon(['compass','heart','history'][i])}${v}</button>`).join('')
+ $('#family').innerHTML=icon('map-pin')+'Madrid<span>'+icon('users-round')+ages.join(', ')+' '+(ages.length===1&&ages[0]===1?'año':'años')+'</span>'+icon('chevron-down')
+ const [a,b]=ranges[win], long=d=>fmt(d,{day:'numeric',month:'long'})
+ const range=a===b?long(a): (a.slice(0,7)===b.slice(0,7)?+a.slice(8):long(a))+(shift(a,1)===b?' y ':' – ')+long(b)
+ $('#hero').innerHTML=`<h1>${tab?nav[tab]:['¿Qué hacemos hoy?','¿Qué hacemos este finde?','La próxima semana','Días de vacaciones'][win]}</h1><p>${icon(tab?['','heart','history'][tab]:'calendar-days')}${tab?tab===1?'Tus planes favoritos':'Planes que ya habéis hecho':range+' de '+b.slice(0,4)}</p>`
+ const active=Object.values(filters).filter(v=>v!=='0').length
+ $('#bar').innerHTML=tab?'':`<div class="tabs">${windows.map((w,i)=>`<button class="${win===i?'active':''}" onclick="change(${i})">${w}</button>`).join('')}</div><button aria-label="Filtros" class="pill ${active?'active':''}" onclick="filterDialog()">${icon('sliders-horizontal')}Filtros ${active||''}</button>`
+ $('.tabs .active')?.scrollIntoView({inline:'nearest',block:'nearest'})
+ if(!db)return
+ all=[...permanent(),...db.items].sort((a,b)=>rank(a)-rank(b)||a.day.localeCompare(b.day))
+ visible=tab?Object.values(tab===1?saved:visited).reverse().map(p=>all.find(x=>x.id===p.id)||p):all.filter(match)
+ let html=''
+ if(tab)html=visible.length?'<div class="grid">'+visible.map(card).join('')+'</div>':''
+ else cats.forEach((c,i)=>{
+ if(expanded!==-1&&expanded!==i)return
+ const group=visible.filter(p=>p.cat===c||i===5&&p.price===0||i===3&&['animals','bird'].includes(p.img))
+ if(!group.length)return
+ const grid=expanded===i
+ html+=`<section><div class="heading"><span class="badge b${i}">${icon(icons[i])}</span><h2>${c}</h2><button class="more" onclick="expanded=${grid?-1:i};render();window.scrollTo(0,0)">${grid?'Volver':'Ver todos'}</button>${!grid&&group.length>1?[-1,1].map(n=>`<button class="circle" aria-label="${n<0?'Anterior':'Siguiente'}" onclick="slide(this,${n})">${icon('chevron-'+(n<0?'left':'right'))}</button>`).join(''):''}</div><div class="${grid?'grid':'rail'}">${group.map(card).join('')}</div></section>`
+ })
+ $('#rows').innerHTML=html||`<div class="empty">${['No hay planes para esta selección.','Pulsa el corazón de un plan para guardarlo aquí.','Marca «Ya fuimos» en un plan para recordarlo aquí.'][tab]}<button class="pill" onclick="filters={};go(0)">${tab?'Explorar planes':'Quitar filtros'}</button></div>`
+ document.querySelectorAll('.rail').forEach(el=>{el.onscroll=()=>arrows(el);arrows(el)})
+}
+function arrows(el){let [left,right]=el.previousElementSibling.querySelectorAll('.circle');if(left){left.disabled=el.scrollLeft<2;right.disabled=el.scrollWidth-el.clientWidth-el.scrollLeft<2;left.hidden=right.hidden=el.scrollWidth<=el.clientWidth+2}}
+function slide(btn,n){let el=btn.parentNode.nextElementSibling;el.scrollBy({left:n*(el.firstChild.offsetWidth+20),behavior:'smooth'})}
+window.onresize=()=>document.querySelectorAll('.rail').forEach(arrows)
+function card(p){
+ const n=visible.indexOf(p)
+ return `<article onclick="detail(${n})"><img loading="lazy" class="photo" src="img/${p.img}.webp" alt=""><span class="tag">${age(p)}</span><button aria-label="Guardar ${esc(p.title)}" aria-pressed="${!!saved[p.id]}" class="save s${n} ${saved[p.id]?'saved':''}" onclick="event.stopPropagation();toggle(${n})">${icon('heart')}</button>
+ <div class="body"><button><h3>${esc(p.title)}</h3></button><div class="meta">${icon('calendar-days')}${when(p)}</div><div class="meta">${icon('map-pin')}<span>${esc(p.venue||'Madrid')}</span>${km(p)?' ·&nbsp;'+km(p).replace(' ','&nbsp;'):''}</div>
+ <div class="bottom"><strong class="${p.price===0?'free':''}">${price(p)}</strong><a onclick="event.stopPropagation()" target="_blank" rel="noopener" href="${esc(p.link)}">Más info ${icon('arrow-up-right')}</a></div></div></article>`
+}
+function toggle(n){
+ const p=visible[n]
+ if(saved[p.id])delete saved[p.id];else saved[p.id]=p
+ write('saved',saved)
+ if(tab===1)return render()
+ document.querySelectorAll('.s'+n).forEach(b=>{b.classList.toggle('saved');b.setAttribute('aria-pressed',!!saved[p.id])})
+}
+function show(title,html){modal.innerHTML=`<button class="circle" aria-label="Cerrar" onclick="modal.close()">${icon('x')}</button><h2>${esc(title)}</h2>`+html;modal.showModal();modal.scrollTop=0}
+modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
+const stamp=()=>new Date(db.checked).toLocaleString('es',{timeZone:'Europe/Madrid',dateStyle:'medium',timeStyle:'short'})
+function detail(n){
+ const p=visible[n],msg=p.title+' · '+when(p)+' · '+p.link
+ show(p.title,`<img src="img/${p.img}.webp" alt=""><strong>${age(p)} · ${price(p)}</strong>
+ <p>${when(p)}<br>${esc(p.venue||'Madrid')} ${km(p)?' · '+km(p)+' de Sol':''}</p>
+ <p>${esc(p.desc)}</p><p>${p.reservation?'Reserva previa. ':''}${!p.age?'Edad orientativa. ':''}Confirma horarios y disponibilidad en origen.</p>
+ <small>${p.flex?'Turismo de Madrid · Consulta del 29 dic 2026':p.id==='museo'?'MNCN · Consulta del 29 dic 2026':'Ayuntamiento de Madrid · Datos del '+stamp()+(Date.now()-Date.parse(db.checked)>43200000?' · Sin verificar':'')}</small>
+ <a class="cta" target="_blank" rel="noopener" href="${esc(p.link)}">Ver fuente oficial ${icon('arrow-up-right')}</a><div class="actions"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${icon('share-2')} WhatsApp</a><button onclick="visit(${n})">${icon('check')}${visited[p.id]?'Quitar del historial':'Ya fuimos'}</button></div>`)
+}
+function visit(n){const p=visible[n];if(visited[p.id])delete visited[p.id];else visited[p.id]=p;write('visited',visited);modal.close();render()}
+function familyDialog(){
+ show('Mi familia',`<p>Por ahora cubrimos Madrid. Solo se mostrarán planes compatibles con todas las edades indicadas.</p><div id="ages"></div><button onclick="addAge(5)">${icon('plus')} Añadir peque</button><button class="cta" onclick="saveFamily()">Guardar cambios</button><small>Estos datos solo se guardan en este dispositivo.</small>`)
+ ages.forEach(addAge)
+}
+function addAge(a){
+ $('#ages').insertAdjacentHTML('beforeend',`<div class="actions" style="margin-bottom:18px"><select aria-label="Edad" style="width:76%">${Array.from({length:18},(_,i)=>`<option value="${i}" ${i===a?'selected':''}>${i===0?'Menos de un año':i===1?'1 año':i+' años'}</option>`).join('')}</select><button aria-label="Quitar" onclick="if($('#ages').children.length>1)this.parentNode.remove()">${icon('trash-2')}</button></div>`)
+}
+function saveFamily(){ages=Array.from(document.querySelectorAll('#ages select'),s=>+s.value);write('ages',ages);modal.close();go(0)}
+function filterDialog(){
+ const select=(key,label,opts)=>`<label>${label}<select name="${key}">${opts.map((t,i)=>`<option value="${i}" ${+filters[key]===i?'selected':''}>${t}</option>`).join('')}</select></label>`
+ show('Filtros',`<form onsubmit="event.preventDefault();filters=Object.fromEntries(new FormData(this));modal.close();go(0)">
+ ${select('hour','Horario',['Todo el día','Mañana','Después de la siesta · desde las 16:30'])}
+ ${select('zone','Espacio',['Todos','Exterior','Interior estimado'])}
+ ${select('cost','Presupuesto familiar',['Sin límite','Solo gratis','Hasta 20 €','Hasta 40 €'])}
+ ${select('distance','Distancia en línea recta desde Sol',['Cualquiera','Hasta 2 km','Hasta 5 km','Hasta 10 km'])}
+ <label><input type="checkbox" name="walk" ${filters.walk?'checked':''}> Acceso sin coche confirmado</label>
+ <label><input type="checkbox" name="free" ${filters.free?'checked':''}> Solo sin reserva confirmada</label>
+ <button class="cta">Aplicar filtros</button></form><button onclick="filters={};modal.close();go(0)">Limpiar filtros</button>`)
+}
+function holiday(){
+ show('Puentes y vacaciones',`<form onsubmit="event.preventDefault();ranges[3]=[this.a.value,this.b.value];win=3;modal.close();go(0)"><label>Desde <input required name="a" type="date" min="${today}" value="${ranges[3][0]}" onchange="this.form.b.min=this.value"></label><label>Hasta <input required name="b" type="date" min="${ranges[3][0]}" value="${ranges[3][1]}"></label><button class="cta">Ver planes</button></form>`)
+}
+function about(){show('Fuentes y transparencia',`<p>Planazo es gratis para las familias. No hay acuerdos comerciales activos. Los enlaces de afiliación y los destacados de pago se identificarán siempre.</p><p>Agenda del Ayuntamiento de Madrid consultada el ${stamp()} (hora de Madrid). Fotos ilustrativas. Edades y espacios orientativos. Distancias aproximadas desde Sol. Precios para dos adultos y tus peques.</p><div class="actions"><a href="${db.source}" target="_blank">Datos abiertos</a><a href="photos.txt" target="_blank">Fotos de Unsplash</a></div>`)}
+let installer,reg
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e})
+async function installApp(){if(installer){await installer.prompt();installer=null}else show('Instalar Planazo','<p>En Safari usa Compartir y «Añadir a pantalla de inicio». En Chrome, abre el menú y elige «Instalar aplicación» si está disponible.</p>')}
+function upgrade(){if(reg?.waiting)reg.waiting.postMessage('install');else location.reload()}
+if('serviceWorker' in navigator){
+ let controlled=!!navigator.serviceWorker.controller
+ navigator.serviceWorker.oncontrollerchange=()=>{if(controlled)location.reload();controlled=true}
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
+ reg=r
+ const alert=()=>{$('aside').hidden=false}
+ if(r.waiting)alert()
+ r.onupdatefound=()=>{let w=r.installing;w.onstatechange=()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)alert()}}
+ setInterval(()=>r.update().catch(()=>{}),300000)
+ window.addEventListener('focus',()=>r.update().catch(()=>{}))
+ }).catch(console.warn)
+}
+async function refresh(){
+ if(localNow().slice(0,10)!==today)return location.reload()
+ try{const data=await (await fetch('data.json',{cache:'no-store'})).json()
+ if(data.checked!==db?.checked&&!modal.open){db=data;render()}}
+ catch{if(!db)$('#rows').innerHTML='<button onclick="refresh()">No se pudo cargar la agenda. Reintentar</button>'}
+}
+render();refresh();setInterval(refresh,900000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
