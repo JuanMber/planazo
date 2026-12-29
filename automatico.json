@@ -1,1 +1,244 @@
-{"events":[],"cancelled":[]}
+{
+  "events": [
+    {
+      "city": "madrid",
+      "sourceName": "Museo Nacional de Ciencias Naturales",
+      "link": "https://www.mncn.csic.es/es/visita-el-mncn/actividades/experimentarea-animal-infantil",
+      "title": "Experimentárea animal infantil",
+      "venue": "Museo Nacional de Ciencias Naturales",
+      "cat": "Museos y talleres",
+      "img": "science",
+      "slug": "experimentarea-animal-infantil",
+      "sessions": [
+        "2027-01-03 11:00",
+        "2027-01-07 11:00",
+        "2027-01-08 11:00",
+        "2027-01-09 11:00",
+        "2027-01-10 11:00"
+      ],
+      "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null,
+      "lo": 4,
+      "hi": 7
+    },
+    {
+      "city": "madrid",
+      "sourceName": "Museo Nacional de Ciencias Naturales",
+      "link": "https://www.mncn.csic.es/es/visita-el-mncn/actividades/carnaval-de-animales",
+      "title": "Carnaval de animales",
+      "venue": "Museo Nacional de Ciencias Naturales",
+      "cat": "Museos y talleres",
+      "img": "science",
+      "slug": "carnaval-de-animales",
+      "sessions": [
+        "2026-12-29 12:00",
+        "2026-12-30 12:00"
+      ],
+      "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null,
+      "lo": 4,
+      "hi": 7
+    },
+    {
+      "city": "madrid",
+      "sourceName": "Museo Nacional de Ciencias Naturales",
+      "link": "https://www.mncn.csic.es/es/visita-el-mncn/actividades/experimentarea-dino-arte",
+      "title": "Experimentárea Dino Arte",
+      "venue": "Museo Nacional de Ciencias Naturales",
+      "cat": "Museos y talleres",
+      "img": "science",
+      "slug": "experimentarea-dino-arte",
+      "sessions": [
+        "2027-01-02 13:00",
+        "2027-01-03 13:00",
+        "2027-01-07 13:00",
+        "2027-01-08 13:00",
+        "2027-01-09 13:00",
+        "2027-01-10 13:00"
+      ],
+      "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null,
+      "lo": 8
+    },
+    {
+      "city": "madrid",
+      "sourceName": "Museo Nacional de Ciencias Naturales",
+      "link": "https://www.mncn.csic.es/es/visita-el-mncn/actividades/pon-cara-de-dinosaurio",
+      "title": "¡Pon cara de dinosaurio!",
+      "venue": "Museo Nacional de Ciencias Naturales",
+      "cat": "Museos y talleres",
+      "img": "science",
+      "slug": "pon-cara-de-dinosaurio",
+      "sessions": [
+        "2026-12-29 13:00",
+        "2026-12-30 13:00",
+        "2027-01-17 13:00",
+        "2027-01-24 13:00"
+      ],
+      "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null,
+      "lo": 4,
+      "hi": 7
+    },
+    {
+      "city": "madrid",
+      "sourceName": "Museo Nacional de Ciencias Naturales",
+      "link": "https://www.mncn.csic.es/es/visita-el-mncn/actividades/soy-un-cavernicola",
+      "title": "¡Soy un cavernícola!",
+      "venue": "Museo Nacional de Ciencias Naturales",
+      "cat": "Museos y talleres",
+      "img": "science",
+      "slug": "soy-un-cavernicola",
+      "sessions": [
+        "2027-01-02 12:00",
+        "2027-01-03 12:00",
+        "2027-01-07 12:00",
+        "2027-01-08 12:00",
+        "2027-01-09 12:00",
+        "2027-01-10 12:00"
+      ],
+      "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null,
+      "lo": 4,
+      "hi": 7
+    },
+    {
+      "city": "valencia",
+      "sourceName": "IVAM",
+      "link": "https://ivam.es/es/actividades/bichito-sonoro-taller-familiar/",
+      "title": "Bichito sonoro. Taller familiar",
+      "venue": "IVAM Centre Julio González",
+      "cat": "Museos y talleres",
+      "img": "art",
+      "slug": "bichito-sonoro-taller-familiar",
+      "sessions": [
+        "2026-12-29 12:00",
+        "2026-12-30 12:00",
+        "2027-01-03 12:00"
+      ],
+      "desc": "Actividad familiar en el IVAM.",
+      "verified": "2026-12-29",
+      "reservation": true,
+      "price": null,
+      "lo": 4
+    },
+    {
+      "city": "valencia",
+      "sourceName": "IVAM",
+      "link": "https://ivam.es/es/actividades/club-anfibio-taller-familiar/",
+      "title": "Club anfibio. Taller familiar",
+      "venue": "IVAM Centre Julio González",
+      "cat": "Museos y talleres",
+      "img": "art",
+      "slug": "club-anfibio-taller-familiar",
+      "sessions": [
+        "2027-01-03 17:30",
+        "2027-01-09 17:30"
+      ],
+      "desc": "Actividad familiar en el IVAM. En castellano / valenciano.",
+      "verified": "2026-12-29",
+      "reservation": true,
+      "price": null,
+      "lo": 3,
+      "hi": 6
+    },
+    {
+      "city": "donostia",
+      "sourceName": "Fundación Cristina Enea",
+      "link": "https://www.cristinaenea.eus/es/agenda/11834-gabonak-zuretzat-adornos-comestibles-taller-infantil-abierto",
+      "title": "[GABONAK ZURETZAT] Adornos comestibles (taller infantil abierto)",
+      "venue": "Centro de Interpretación de Ulia",
+      "cat": "Museos y talleres",
+      "img": "craft",
+      "slug": "11834-gabonak-zuretzat-adornos-comestibles-taller-infantil-abierto",
+      "sessions": [
+        "2027-01-02 11:00"
+      ],
+      "desc": "Actividad de la Fundación Cristina Enea.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null
+    },
+    {
+      "city": "donostia",
+      "sourceName": "Fundación Cristina Enea",
+      "link": "https://www.cristinaenea.eus/es/agenda/11835-gabonak-zuretzat-adornos-comestibles-taller-infantil-abierto",
+      "title": "[GABONAK ZURETZAT] Adornos comestibles (taller infantil abierto)",
+      "venue": "Centro de Interpretación de Ulia",
+      "cat": "Museos y talleres",
+      "img": "craft",
+      "slug": "11835-gabonak-zuretzat-adornos-comestibles-taller-infantil-abierto",
+      "sessions": [
+        "2027-01-03 11:00"
+      ],
+      "desc": "Actividad de la Fundación Cristina Enea.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null
+    },
+    {
+      "city": "donostia",
+      "sourceName": "Fundación Cristina Enea",
+      "link": "https://www.cristinaenea.eus/es/agenda/11826-gabonak-zuretzat-taller-de-arte-para-familias-arte-berri-on",
+      "title": "[GABONAK ZURETZAT] Taller de arte para familias: Arte berri on!",
+      "venue": "Cristina Enea",
+      "cat": "Museos y talleres",
+      "img": "craft",
+      "slug": "11826-gabonak-zuretzat-taller-de-arte-para-familias-arte-berri-on",
+      "sessions": [
+        "2027-01-04 11:00"
+      ],
+      "desc": "Actividad de la Fundación Cristina Enea.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null
+    },
+    {
+      "city": "donostia",
+      "sourceName": "Fundación Cristina Enea",
+      "link": "https://www.cristinaenea.eus/es/agenda/11830-gabonak-zuretzat-cocina-agroecologica-en-familia-para-dias-festivos",
+      "title": "[GABONAK ZURETZAT] Cocina agroecológica en familia para días festivos",
+      "venue": "Cristina Enea",
+      "cat": "Museos y talleres",
+      "img": "craft",
+      "slug": "11830-gabonak-zuretzat-cocina-agroecologica-en-familia-para-dias-festivos",
+      "sessions": [
+        "2026-12-30 11:00"
+      ],
+      "desc": "Actividad de la Fundación Cristina Enea.",
+      "verified": "2026-12-29",
+      "reservation": false,
+      "price": null
+    },
+    {
+      "city": "donostia",
+      "sourceName": "Fundación Cristina Enea",
+      "link": "https://www.cristinaenea.eus/es/agenda/11852-por-el-bosque-con-bihotz-inguru",
+      "title": "Por el bosque con Bihotz Inguru",
+      "venue": "Arroyo de Pakea (Miramon)",
+      "cat": "Aire libre y naturaleza",
+      "img": "trees",
+      "slug": "11852-por-el-bosque-con-bihotz-inguru",
+      "sessions": [
+        "2027-01-16 10:30"
+      ],
+      "desc": "Actividad de la Fundación Cristina Enea.",
+      "verified": "2026-12-29",
+      "reservation": true,
+      "price": null,
+      "lo": 3,
+      "hi": 6
+    }
+  ],
+  "cancelled": []
+}
