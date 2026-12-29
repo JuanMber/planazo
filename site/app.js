@@ -26,11 +26,14 @@ const tourismVLC='https://www.visitvalencia.com/sites/default/files/media/downlo
 const tourismSS='https://sansebastianturismoa.eus/'
 const localGuides={
  valencia:[
+  ['Ayuntamiento · Agenda de la ciudad','https://www.valencia.es/cas/agenda-de-la-ciudad'],
+  ['L’ETNO','https://letno.dival.es/es'],
   ['Visit València · Guía familiar',tourismVLC],
   ['Escalante Centre Teatral','https://escalantecentreteatral.dival.es/programacion/temporada-actual'],
   ['IVAM · Actividades','https://ivam.es/es/actividades/']
  ],
  donostia:[
+  ['Gabonak Zuretzat · Actividades infantiles','https://www.donostia.eus/es/gobierno-administracion/estructura-municipal/areas-organismos-municipales/servicio-promocion-social-educacion/area-juventud/programas/gabonak-zuretzat-haurrak'],
   ['Donostia Kultura · Teatro infantil','https://www.donostiakultura.eus/es/infantil/teatro-infantil'],
   ['San Sebastián Turismo',tourismSS],
   ['Kulturklik · Agenda cultural','https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/']
@@ -48,13 +51,26 @@ function showCity(){
 function localPlans(start,end){
  const plans=[]
  function add(id,title,venue,img,lat,lon,desc,link,cat=0){
+  if(id==='fossils' || id==='olla'){
+   let open=start
+   const closed=id==='olla'?['01-01','01-06','12-24','12-25','12-31']:['01-01','01-06','05-01','12-25']
+   while(open<=end && (closed.includes(open.slice(5)) || (id==='fossils' && date(open).getUTCDay()===1))) open=shift(open,1)
+   if(open>end) return
+  }
   const free=cat===0||cat===4
-  const sourceName=free?(city==='valencia'?'Visit València':'San Sebastián Turismo'):title
+  const sourceName=link.includes('valencia.es/')?'Ayuntamiento de València':
+   link.includes('donostia.eus/')?'Ayuntamiento de San Sebastián':
+   link.includes('santelmomuseoa')?'Museo San Telmo':
+   free?(city==='valencia'?'Visit València':'San Sebastián Turismo'):title
   plans.push({id:city+'-'+id,city,title,venue,img,lat,lon,desc,link,sourceName,cat:cats[cat],
-   day:start,end,lo:0,hi:17,reviewed:'29 dic 2026',outside:free||id==='bioparc',
+   day:start,end,lo:0,hi:17,reviewed:'29 dic 2026',outside:free||['bioparc','igeldo','olla'].includes(id),
    price:free?0:null,flex:free,checkHours:!free,walk:free})
  }
  if(city==='valencia'){
+  add('fallas','Los ninots del Museo Fallero','Plaza de Monteolivete','craft',39.458,-0.356,'Buscad las figuras que se salvaron del fuego y elegid vuestra favorita.','https://cultural.valencia.es/es/museu/museo-fallero/',2)
+  add('fossils','Fósiles y esqueletos','Museo de Ciencias Naturales','science',39.481,-0.369,'Buscad el esqueleto del megaterio en los Jardines de Viveros. Cierra los lunes y algunos festivos.','https://www.valencia.es/cas/infociudad/-/asset_publisher/DFHqZCbLF0Iv/content/infociudad-museo-de-ciencias-naturales',2)
+  add('ciencia','Experimenta en el Museu de les Ciències','Ciutat de les Arts i les Ciències','science',39.456,-0.353,'Exposiciones interactivas para experimentar en familia. Consultad qué talleres requieren entrada adicional.','https://cac.es/visita-con-ninos/',2)
+  add('olla','Observación de aves en el Racó de l’Olla','Parque Natural de la Albufera','bird',39.333,-0.314,'Centro de interpretación y observatorios. De 9 a 14 h con cierres festivos.','https://www.valencia.es/es/-/infociudad-centro-de-interpretaci%C3%B3n-rac%C3%B3-de-l-olla-parque-natural-de-la-albufera',3)
   add('gulliver','Parque Gulliver','Jardín del Turia','play',39.462,-0.36,'Explorad los toboganes del gigante. Consultad el horario y los posibles cierres por lluvia.',tourismVLC)
   add('cabecera','El lago de Cabecera','Parque de Cabecera','park',39.478,-0.408,'Un paseo alrededor del lago con parada en el barco pirata. El alquiler de barcas se paga aparte.',tourismVLC)
   add('malvarrosa','Paseo por la Malvarrosa','Paseo marítimo','sea',39.478,-0.324,'Recorred la playa y buscad las zonas de juego junto al paseo.',tourismVLC)
@@ -63,6 +79,11 @@ function localPlans(start,end){
   add('bioparc','BIOPARC Valencia','Avenida Pío Baroja','animals',39.479,-0.407,'Descubrid las especies de la sabana y los bosques de Madagascar.','https://bioparcvalencia.es/prepara-tu-visita/informacion-de-interes/faqs/',3)
   add('ivam','IVAM','Guillem de Castro, 118','art',39.48,-0.383,'Consultad la programación de talleres y visitas familiares para elegir sesión y edad.','https://ivam.es/es/actividades/',2)
  }else{
+  add('igeldo','Funicular y atracciones de Igeldo','Plaza del Funicular','play',43.32,-2.004,'Subid en funicular al mirador. El parque y el funicular tienen calendarios distintos. Consultad el día de la visita.','https://www.monteigueldo.es/organiza-tu-visita/',1)
+  add('telmo','San Telmo en familia','Plaza Zuloaga','art',43.325,-1.985,'Seguid el recorrido para familias del museo con el cuaderno de actividades de Lino. Consultad horarios y tarifas.','https://www.santelmomuseoa.eus/uploads/Actividades/Familias/FAMILIAS_Y_MUSEO_Lino_es.pdf',2)
+  add('urgull','Subida al monte Urgull','Parte Vieja','coast',43.325,-1.988,'Subid por los caminos del monte hasta las fortificaciones y los miradores de la bahía.','https://donostia.eus/es/como-es-ciudad/parques-jardines/parque-urgull')
+  add('aiete','El estanque de Aiete','Parque de Aiete','park',43.305,-1.99,'Explorad el jardín del palacio y buscad la cascada y la gruta.',tourismSS+'parques-y-jardines/parque-de-aiete/')
+  add('ametza','El fuerte de Ametzagaina','Parque de Ametzagaina','trees',43.306,-1.951,'Pasead por el bosque hasta los restos del fuerte.','https://www.donostia.eus/es/como-es-ciudad/parques-jardines/parque-ametzagaina')
   add('enea','Parque Cristina Enea','Egia','trees',43.313,-1.976,'Seguid el camino del estanque y buscad los pavos reales.',tourismSS+'hacer/planes-san-sebastian/rutas-a-pie/parque-cristina-enea/')
   add('concha','Paseo de La Concha','Bahía de La Concha','coast',43.316,-1.987,'Pasead junto a la barandilla blanca con vistas a la isla de Santa Clara.',tourismSS+'hacer/playas/')
   add('ondarreta','Playa de Ondarreta','Antiguo','sea',43.317,-2.004,'Recorred el paseo junto a los jardines y la playa.',tourismSS+'hacer/playas/playa-ondarreta/')
@@ -113,9 +134,65 @@ function match(p){
  &&(!f.walk||p.walk)&&(!f.free||p.flex)
 }
 const priority=['50149587','rio','50513166','lago','retiro','50492785','50477223','50487204','50486477','museo']
-const rank=p=>p.guide?7.5:priority.includes(p.id)?priority.indexOf(p.id):30
+function rank(p){
+ if(p.city) return p.checkHours?2:p.flex?1:0
+ if(p.guide) return 7.5
+ return priority.includes(p.id)?priority.indexOf(p.id):30
+}
 function go(n){tab=n;expanded=-1;render();window.scrollTo(0,0)}
 function change(i){if(i===3)return holiday();win=i;go(0)}
+const parkSources={
+ valencia:'https://opendata.vlci.valencia.es/dataset/zones-jocs-infantils-zona-juegos-infantiles',
+ donostia:'https://www.donostia.eus/datosabiertos/dataset/zona_juegos'
+}
+function openPlaygrounds(){
+ show('Zonas de juego',`
+ <label>Busca por nombre o calle<input type="search" id="parkSearch" placeholder="Escribe para filtrar"></label>
+ <p id="parkTotal" role="status"></p><div id="parkResults"></div>
+ <a href="${parkSources[city]}" rel="noopener" target="_blank">Datos abiertos municipales ↗</a>`)
+ const parks=db.playgrounds[city].slice().sort((a,b)=>dist(a)-dist(b))
+ const clean=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
+ function update(){
+  const query=clean($('#parkSearch').value)
+  const matches=parks.filter(p=>clean(p.title+' '+p.venue).includes(query))
+  $('#parkTotal').textContent=matches.length+' puntos · Distancia desde '+cities[city].center
+  $('#parkResults').innerHTML=matches.map(p=>`<a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">
+   <span>${esc(p.title)}<small>${esc(p.venue)} · ${km(p)}</small></span>${icon('map-pin')}</a>`).join('')
+ }
+ $('#parkSearch').oninput=update
+ update()
+}
+
+const sessions=new Map()
+function groupSessions(plans){
+ sessions.clear()
+ const groups=new Map()
+ for(const plan of plans){
+  const key=JSON.stringify([plan.title,plan.venue,plan.link,plan.lo,plan.hi,plan.price,plan.desc])
+  if(!groups.has(key)) groups.set(key,[])
+  groups.get(key).push(plan)
+ }
+ return Array.from(groups.values(),group=>{
+  if(group.length>1){
+   group.sort((a,b)=>(a.day+a.time).localeCompare(b.day+b.time))
+   group.forEach(p=>sessions.set(p.id,group))
+  }
+  return group.find(p=>saved[p.id])||group[0]
+ })
+}
+function choosePass(n,index){
+ visible[n]=sessions.get(visible[n].id)[index]
+ document.querySelectorAll('.s'+n).forEach(btn=>{btn.closest('article').outerHTML=card(visible[n])})
+ detail(n)
+}
+function passPicker(p,n){
+ const passes=sessions.get(p.id)
+ if(!passes||tab) return ''
+ return `<label>Elige tu pase<select onchange="choosePass(${n},this.selectedIndex)">
+ ${passes.map(item=>`<option ${item.id===p.id?'selected':''}>${esc(when(item))}</option>`).join('')}</select></label>
+ <button class="pill" onclick="toggle(${n});detail(${n})">${icon('heart')} ${saved[p.id]?'Quitar de guardados':'Guardar este pase'}</button>`
+}
+
 function render(){
  showCity()
  $('nav').innerHTML=nav.map((v,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})">${icon(['compass','heart','history'][i])}${v}</button>`).join('')
@@ -127,9 +204,12 @@ function render(){
  $('#bar').innerHTML=tab?'':`<div class="tabs">${windows.map((w,i)=>`<button class="${win===i?'active':''}" onclick="change(${i})">${w}</button>`).join('')}</div><button aria-label="Filtros" class="pill ${active?'active':''}" onclick="filterDialog()">${icon('sliders-horizontal')}Filtros ${active||''}</button>`
  $('.tabs .active')?.scrollIntoView({inline:'nearest',block:'nearest'})
  if(!db)return
+ sessions.clear()
  const agenda=city==='madrid'?db.items:db.cities?.[city]
  all=[...permanent(),...(agenda||[])].sort((a,b)=>rank(a)-rank(b)||a.day.localeCompare(b.day))
- visible=tab?Object.values(tab===1?saved:visited).filter(p=>(p.city||'madrid')===city).reverse().map(p=>all.find(x=>x.id===p.id)||p):all.filter(match)
+ visible=tab?Object.values(tab===1?saved:visited).filter(p=>(p.city||'madrid')===city).reverse().map(p=>all.find(x=>x.id===p.id)||p):groupSessions(all.filter(match))
+ const parkButton=db.playgrounds?.[city]?.length && !tab && expanded===-1
+   ? `<button class="parkButton" onclick="openPlaygrounds()">${icon('map-pin')} Zonas de juego en ${cities[city].name} ${icon('chevron-right')}</button>` : ''
  let html=''
  if(tab)html=visible.length?'<div class="grid">'+visible.map(card).join('')+'</div>':''
  else cats.forEach((c,i)=>{
@@ -140,7 +220,8 @@ function render(){
  html+=`<section><div class="heading"><span class="badge b${i}">${icon(icons[i])}</span><h2>${c}</h2><button class="more" onclick="expanded=${grid?-1:i};render();window.scrollTo(0,0)">${grid?'Volver':'Ver todos'}</button>${!grid&&group.length>1?[-1,1].map(n=>`<button class="circle" aria-label="${n<0?'Anterior':'Siguiente'}" onclick="slide(this,${n})">${icon('chevron-'+(n<0?'left':'right'))}</button>`).join(''):''}</div><div class="${grid?'grid':'rail'}">${group.map(card).join('')}</div></section>`
  })
  $('#rows').innerHTML=html||`<div class="empty">${['No hay planes para esta selección.','Pulsa el corazón de un plan para guardarlo aquí.','Marca «Ya fuimos» en un plan para recordarlo aquí.'][tab]}<button class="pill" onclick="filters={};go(0)">${tab?'Explorar planes':'Quitar filtros'}</button></div>`
- if(!agenda&&!tab) $('#rows').insertAdjacentHTML('afterbegin','<p>Agenda temporalmente sin verificar. Mostramos los planes permanentes.</p>')
+ if((!agenda||db.unavailable?.includes(city))&&!tab) $('#rows').insertAdjacentHTML('afterbegin','<p>Una fuente de la agenda está temporalmente sin verificar.</p>')
+ if(parkButton) $('#rows').insertAdjacentHTML('afterbegin',parkButton)
  document.querySelectorAll('.rail').forEach(el=>{el.onscroll=()=>arrows(el);arrows(el)})
 }
 function arrows(el){let [left,right]=el.previousElementSibling.querySelectorAll('.circle');if(left){left.disabled=el.scrollLeft<2;right.disabled=el.scrollWidth-el.clientWidth-el.scrollLeft<2;left.hidden=right.hidden=el.scrollWidth<=el.clientWidth+2}}
@@ -149,6 +230,7 @@ window.onresize=()=>document.querySelectorAll('.rail').forEach(arrows)
 function card(p){
  const n=visible.indexOf(p)
  return `<article onclick="detail(${n})"><img loading="lazy" class="photo" src="img/${p.img}.webp" alt=""><span class="tag">${age(p)}</span><button aria-label="Guardar ${esc(p.title)}" aria-pressed="${!!saved[p.id]}" class="save s${n} ${saved[p.id]?'saved':''}" onclick="event.stopPropagation();toggle(${n})">${icon('heart')}</button>
+ ${sessions.has(p.id)?`<button class="passCount" onclick="event.stopPropagation();detail(${n})">${sessions.get(p.id).length} pases</button>`:''}
  <div class="body"><button><h3>${esc(p.title)}</h3></button><div class="meta">${icon('calendar-days')}${when(p)}</div><div class="meta">${icon('map-pin')}<span>${esc(p.venue||cities[city].name)}</span>${km(p)?' ·&nbsp;'+km(p).replace(' ','&nbsp;'):''}</div>
  <div class="bottom"><strong class="${p.price===0?'free':''}">${price(p)}</strong><a onclick="event.stopPropagation()" target="_blank" rel="noopener" href="${esc(p.link)}">Más info ${icon('arrow-up-right')}</a></div></div></article>`
 }
@@ -166,6 +248,7 @@ function detail(n){
  const p=visible[n],msg=p.title+' · '+when(p)+' · '+p.link
  show(p.title,`<img src="img/${p.img}.webp" alt=""><strong>${age(p)} · ${price(p)}</strong>
  <p>${when(p)}<br>${esc(p.venue||cities[city].name)} ${km(p)?' · '+km(p)+' de '+cities[city].center:''}</p>
+ ${passPicker(p,n)}
  <p>${esc(p.desc)}</p><p>${p.reservation?'Reserva previa. ':''}${!p.age?'Edad orientativa. ':''}Confirma horarios y disponibilidad en origen.</p>
  ${p.minTicket?'<p>Precio mínimo por familia con dos adultos. Desde '+p.minTicket+' € por persona. Menores de 2 años gratis sin butaca.</p>':''}
  <small>${esc(sourceLabel(p))}</small>
@@ -216,7 +299,8 @@ function about(){
  <a href="https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json" target="_blank" rel="noopener">Ayuntamiento</a>
  <a href="https://teatrotiteresretiro.es/programacion/" target="_blank" rel="noopener">Teatro de Títeres</a></div>
  <p>Revisamos a mano los paseos de esMadrid, las tarifas del Museo Nacional de Ciencias Naturales y las funciones de Grupo Smedia.</p>`:`<p>${city==='valencia'?'Contrastamos el catálogo de Escalante con sesiones para público general revisadas a mano. Los paseos proceden de Visit València.':'Consultamos la agenda de Kulturklik (Open Data Euskadi) y contrastamos funciones con Donostia Kultura. Los paseos proceden de San Sebastián Turismo.'}</p>
- <p>${db?.cities?.[city]?'Última consulta del catálogo · '+stamp():'Catálogo temporalmente sin verificar'}. Comprueba los horarios de las visitas permanentes con cada centro.</p>`}
+ <p>Revisamos a mano los programas municipales y los planes permanentes. Los puntos de juego proceden del catálogo de datos abiertos de cada ayuntamiento.</p>
+ <p>${db?.cities?.[city]&&!db.unavailable?.includes(city)?'Última consulta del catálogo · '+stamp():'Catálogo temporalmente sin verificar'}. Comprueba los horarios de las visitas permanentes con cada centro.</p>`}
  <p>Las fotos son ilustrativas. Las edades y los espacios son orientativos. Calculamos la distancia desde ${cities[city].center} y el precio para dos adultos y tus peques.</p>
  <p>Planazo es gratis. Identificaremos cualquier enlace de afiliación o destacado de pago.</p>
  <a href="photos.txt" target="_blank">Fotos de Unsplash</a>`)

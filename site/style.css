@@ -96,3 +96,12 @@ body:is([data-city=valencia],[data-city=donostia]) #hero{
  #family span{flex-shrink:0;max-width:46%}
 }
 @media(max-width:385px){#family{font-size:12px}#family>svg:first-child{display:none}}
+.parkButton{color:var(--teal);font-size:14px;margin:18px 0 -12px}
+.parkButton svg{width:17px}
+#parkSearch{width:100%;margin-top:7px}
+#parkResults{overflow:auto;max-height:46vh;margin-bottom:12px}
+#parkResults a{display:flex;justify-content:space-between;text-align:left;padding:12px 6px;border-top:1px solid var(--line)}
+#parkResults small{display:block;color:var(--muted);font-weight:500;margin-top:3px}
+.passCount{position:absolute;top:calc(100cqw / 1.78 - 38px);left:12px;border-radius:20px;padding:4px 10px;background:#172e42e8;color:white;font-size:13px}
+article{container-type:inline-size}
+.passCount:hover{background:var(--teal);color:white}
