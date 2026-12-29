@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fffcf7"><title>Canallita · Comer, beber y bailar</title>
+<link rel="icon" href="logo.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon192.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap"><button id="brand"><img src="logo.svg" alt="">Canallita</button><nav></nav><label class="picker" id="location"><select aria-label="Ciudad"><option value="M">Madrid</option><option value="V">Valencia</option><option value="S">San Sebastián</option></select></label></div></header>
+<main class="wrap">
+<section id="hero" aria-label="Recomendaciones destacadas"></section>
+<div id="tools"><div id="cats"></div><div id="filters"><label class="picker" id="age"><select aria-label="Franja de edad"><option value="0">Todas las edades</option><option value="1">30–39 años</option><option value="2">40–49 años</option><option value="3">50+ años</option></select></label><button id="search" aria-label="Buscar"></button></div></div>
+<div id="finder" hidden><input type="search" aria-label="Buscar por nombre, zona o plan" placeholder="Busca por nombre, zona o plan…"><button id="clear">Cerrar</button></div>
+<div class="heading"><h2></h2><span id="count"></span></div>
+<section id="cards" aria-live="polite">Cargando planes…</section>
+<footer><button id="info">Cómo elegimos los planes</button><button id="install">Instalar Canallita</button></footer>
+</main>
+<dialog></dialog><div id="update" hidden>Hay una nueva versión <button>Actualizar</button></div>
+</body></html>
