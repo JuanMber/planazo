@@ -32,18 +32,22 @@ const dist=p=>p.lat&&p.lon?Math.hypot((p.lat-40.417)*111,(p.lon+3.704)*85):null
 const km=p=>dist(p)==null?'':dist(p).toFixed(1).replace('.',',')+' km'
 const age=p=>p.lo?(p.hi===17?p.lo+'+ años':p.lo+'–'+p.hi+' años'):'Familiar'
 const when=p=>p.flex?(p.day===p.end?fmt(p.day,{day:'numeric',month:'short'}):fmt(p.day,{day:'numeric',month:'short'})+' – '+fmt(p.end,{day:'numeric',month:'short'}))+' · A tu aire':fmt(p.day,{weekday:'short',day:'numeric',month:'short'}).replace(/^./,a=>a.toUpperCase())+' · '+(p.time||'Ver horario')
-const price=p=>p.price===0?'Gratis':p.price==null?'Consultar':p.price.toLocaleString('es')+' € / familia'
+function familyPrice(p){
+ if(p.minTicket) return p.minTicket*(2+ages.filter(age=>age>=2).length)
+ return p.price
+}
+const price=p=>p.minTicket?'Desde '+familyPrice(p)+' €':p.price===0?'Gratis':p.price==null?'Consultar':p.price.toLocaleString('es')+' € / familia'
 function match(p){
  const f=filters,[a,b]=ranges[win]
  return p.day>=a&&p.day<=b&&p.day>=today&&!(p.day===today&&p.time&&p.time<localNow().slice(11,16)&&p.id!=='museo')&&ages.every(n=>n>=p.lo&&n<=p.hi)
  &&(!+f.hour||p.flex||p.time&&(+f.hour===1?p.time<'14:00':p.time>='16:30'))
  &&(!+f.zone||!!p.outside===(+f.zone===1))
- &&(!+f.cost||p.price!=null&&p.price<=[0,0,20,40][f.cost])
+ &&(!+f.cost||familyPrice(p)!=null&&familyPrice(p)<=[0,0,20,40][f.cost])
  &&(!+f.distance||dist(p)!=null&&dist(p)<=[0,2,5,10][f.distance])
  &&(!f.walk||p.walk)&&(!f.free||p.flex)
 }
 const priority=['50149587','rio','50513166','lago','retiro','50492785','50477223','50487204','50486477','museo']
-const rank=p=>priority.includes(p.id)?priority.indexOf(p.id):30
+const rank=p=>p.guide?7.5:priority.includes(p.id)?priority.indexOf(p.id):30
 function go(n){tab=n;expanded=-1;render();window.scrollTo(0,0)}
 function change(i){if(i===3)return holiday();win=i;go(0)}
 function render(){
@@ -94,7 +98,9 @@ function detail(n){
  show(p.title,`<img src="img/${p.img}.webp" alt=""><strong>${age(p)} · ${price(p)}</strong>
  <p>${when(p)}<br>${esc(p.venue||'Madrid')} ${km(p)?' · '+km(p)+' de Sol':''}</p>
  <p>${esc(p.desc)}</p><p>${p.reservation?'Reserva previa. ':''}${!p.age?'Edad orientativa. ':''}Confirma horarios y disponibilidad en origen.</p>
- <small>${p.flex?'Turismo de Madrid · Consulta del 29 dic 2026':p.id==='museo'?'MNCN · Consulta del 29 dic 2026':'Ayuntamiento de Madrid · Datos del '+stamp()+(Date.now()-Date.parse(db.checked)>43200000?' · Sin verificar':'')}</small>
+ ${p.minTicket?'<p>Precio mínimo por familia con dos adultos. Desde '+p.minTicket+' € por persona. Menores de 2 años gratis sin butaca.</p>':''}
+ <small>${esc(sourceLabel(p))}</small>
+ ${p.review?`<a class="review" target="_blank" rel="noopener" href="${esc(p.review)}">Reseña de ${esc(p.guide)} ${icon('arrow-up-right')}</a>`:''}
  <a class="cta" target="_blank" rel="noopener" href="${esc(p.link)}">Ver fuente oficial ${icon('arrow-up-right')}</a><div class="actions"><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${icon('share-2')} WhatsApp</a><button onclick="visit(${n})">${icon('check')}${visited[p.id]?'Quitar del historial':'Ya fuimos'}</button></div>`)
 }
 function visit(n){const p=visible[n];if(visited[p.id])delete visited[p.id];else visited[p.id]=p;write('visited',visited);modal.close();render()}
@@ -120,7 +126,24 @@ function filterDialog(){
 function holiday(){
  show('Puentes y vacaciones',`<form onsubmit="event.preventDefault();ranges[3]=[this.a.value,this.b.value];win=3;modal.close();go(0)"><label>Desde <input required name="a" type="date" min="${today}" value="${ranges[3][0]}" onchange="this.form.b.min=this.value"></label><label>Hasta <input required name="b" type="date" min="${ranges[3][0]}" value="${ranges[3][1]}"></label><button class="cta">Ver planes</button></form>`)
 }
-function about(){show('Fuentes y transparencia',`<p>Planazo es gratis para las familias. No hay acuerdos comerciales activos. Los enlaces de afiliación y los destacados de pago se identificarán siempre.</p><p>Agenda del Ayuntamiento de Madrid consultada el ${stamp()} (hora de Madrid). Fotos ilustrativas. Edades y espacios orientativos. Distancias aproximadas desde Sol. Precios para dos adultos y tus peques.</p><div class="actions"><a href="${db.source}" target="_blank">Datos abiertos</a><a href="photos.txt" target="_blank">Fotos de Unsplash</a></div>`)}
+function sourceLabel(p){
+ if(p.flex) return 'Turismo de Madrid · Consulta del 29 dic 2026'
+ if(p.id==='museo') return 'MNCN · Consulta del 29 dic 2026'
+ if(p.reviewed) return p.sourceName+' · Revisión manual del '+p.reviewed
+ const stale=Date.now()-Date.parse(db.checked)>43200000 || !db.items.some(item=>item.id===p.id)
+ return (p.sourceName||'Ayuntamiento de Madrid')+' · '+(stale?'Sin verificar':'Datos del '+stamp())
+}
+function about(){
+ show('Fuentes y transparencia',`
+ <p>Consultamos la agenda municipal y el calendario del Teatro de Títeres de El Retiro cada cuatro horas. Última actualización de la agenda: ${db?stamp():'pendiente'} (Madrid).</p>
+ <div class="actions">
+ <a href="https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json" target="_blank" rel="noopener">Ayuntamiento</a>
+ <a href="https://teatrotiteresretiro.es/programacion/" target="_blank" rel="noopener">Teatro de Títeres</a></div>
+ <p>Revisamos a mano los paseos de esMadrid, las tarifas del Museo Nacional de Ciencias Naturales y las funciones de Grupo Smedia.</p>
+ <p>Las fotos son ilustrativas. Las edades y los espacios son orientativos. Calculamos la distancia desde Sol y el precio para dos adultos y tus peques.</p>
+ <p>Planazo es gratis. Identificaremos cualquier enlace de afiliación o destacado de pago.</p>
+ <a href="photos.txt" target="_blank">Fotos de Unsplash</a>`)
+}
 let installer,reg
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e})
 async function installApp(){if(installer){await installer.prompt();installer=null}else show('Instalar Planazo','<p>En Safari usa Compartir y «Añadir a pantalla de inicio». En Chrome, abre el menú y elige «Instalar aplicación» si está disponible.</p>')}

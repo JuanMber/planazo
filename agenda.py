@@ -1,4 +1,5 @@
-"""One municipal feed per run. Only publish dated family events."""
+"""Madrid family events from public feeds and reviewed listings."""
+from fuentes import supplement
 import json,re,sys,urllib.request,datetime,pathlib
 from zoneinfo import ZoneInfo
 url='https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json'
@@ -34,4 +35,4 @@ for x in json.load(raw)['@graph']:
     events[key]=dict(id=x['id'],title=title,day=day,time=x['time'],venue=venue,desc=desc[:1200],cat=cat,img=img,lo=lo,hi=hi,age=bool(ages or minimum),price=0 if x['free'] else None,link=x['link'].replace('http:','https:'),lat=loc.get('latitude'),lon=loc.get('longitude'),outside=cat.startswith('Aire'),reservation='reserva previa' in s or 'inscripción' in s)
 if not events:raise ValueError('No family events, keeping previous snapshot')
 print(len(events),len({x['venue'] for x in events.values()}))
-pathlib.Path('site/data.json').write_text(json.dumps(dict(source=url,checked=datetime.datetime.now(ZoneInfo('Europe/Madrid')).isoformat(),items=list(events.values())),ensure_ascii=False))
+pathlib.Path('site/data.json').write_text(json.dumps(dict(source=url,checked=datetime.datetime.now(ZoneInfo('Europe/Madrid')).isoformat(),items=supplement(events)),ensure_ascii=False))
