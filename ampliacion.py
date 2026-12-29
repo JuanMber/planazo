@@ -59,7 +59,7 @@ def programme(city, today):
     def add(key, title, venue, link, days, times, desc, cat=ART, img='art',
             age=0, maximum=17, price=0, booking=False, outdoor=False, source=None, rates=None):
         for day in days:
-            date = f'2026-12-{day}' if day >= 29 else f'2027-01-{day:02}'
+            date = day if isinstance(day, str) else f'2026-12-{day}' if day >= 29 else f'2027-01-{day:02}'
             if date < today:
                 continue
             for time in times.split(','):
@@ -74,7 +74,21 @@ def programme(city, today):
                     sourceName=source or ('Ayuntamiento de València' if city=='valencia' else 'Ayuntamiento de San Sebastián')))
 
     regular = [29,30,2,3,4]
-    if city == 'valencia':
+    if city == 'madrid':
+        add('dino-arte','Experimentárea Dino Arte','Museo Nacional de Ciencias Naturales',
+            'https://www.mncn.csic.es/es/visita-el-mncn/actividades/experimentarea-dino-arte',
+            [2,3,7,8,9,10],'13:00','Excavación y dibujo de dinosaurios en familia. Dura 50 minutos. La entrada de 30 € incluye el museo para un máximo de cinco personas.',
+            ART,'science',8,price=30,source='MNCN · CSIC')
+    elif city == 'valencia':
+        add('bichito','Bichito sonoro','IVAM Centre Julio González',
+            'https://ivam.es/es/actividades/bichito-sonoro-taller-familiar/',
+            [29,30,3,*['2027-'+d for d in ('01-31','02-28','03-28','04-25','05-30','06-27','07-25','09-05')]],
+            '12:00','Recorred la colección del IVAM jugando con el sonido y explorando la relación entre arte y naturaleza.',
+            ART,'art',4,price=None,booking=True,source='IVAM')
+        add('aldea','La aldea del sol','CaixaForum València',
+            'https://caixaforum.org/es/valencia/p/la-aldea-del-sol-valencia',
+            regular,'11:00,17:00','Construid una aldea con telas y palos para celebrar el solsticio romano. Taller abierto de una hora, en franjas de 11 a 14 y de 17 a 20 h.',
+            ART,'craft',4,source='CaixaForum València')
         add('peter-pan','Peter Pan · El musical','Teatro Ateneo',
             'https://ateneovalencia.es/event/peter-pan-02-01-12h-el-musical-en-el-teatro-ateneo-748/register',
             [2,3],'12:00,18:00','Musical para todos los públicos. Menores de 12 años, 10 €. Desde los 12 años, 19 €. Elige el pase en la cartelera del Ateneo.',
@@ -116,6 +130,16 @@ def programme(city, today):
             add('ruta-'+place,'Ruta teatralizada por '+place,place,TOURISM,[day],time,
                 'Ruta familiar en '+lang+'. El punto de encuentro se confirma al inscribirse. Máximo cuatro personas por correo.',OUT,'park',booking=True)
     else:
+        enea = 'https://www.cristinaenea.eus/es/noticias/11831-gabonak-zuretzat-actividades-infantiles-durante-estas-navidades'
+        for key,title,day,time,age,desc in [
+            ('ikusi','Ikusi Makusi',29,'10:30',6,'Yincana de biodiversidad y dibujo científico en un cuaderno de campo.'),
+            ('cocina','Cocina agroecológica en familia',30,'11:00',5,'Preparad recetas festivas con productos de temporada.'),
+            ('arte-berri','Arte berri on!',4,'11:00',5,'Cread un calendario con hojas, frutos y pigmentos naturales.')]:
+            add(key,title,'Cristina Enea',enea,[day],time,desc,ART,'craft',age,
+                price=None,booking=True,source='Fundación Cristina Enea')
+        add('ulia','Adornos comestibles para aves','Centro de Interpretación de Ulia',enea,
+            [3,4],'11:00','Preparad un banquete para las aves. Taller abierto hasta las 14 h, sin inscripción.',
+            ART,'bird',price=None,source='Fundación Cristina Enea')
         add('arcco','Fotomatón de Navidad','Centro Comercial ARCCO',GABONAK,[2],'17:00',
             'Hasta las 19:30. Entrada libre hasta completar aforo.',img='king')
         add('amarra','Amarru · Magia con Tor','Haurtxoko Intxaurrondo',GABONAK,[2],'17:00',

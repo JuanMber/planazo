@@ -44,6 +44,15 @@ for city in ('valencia', 'donostia'):
     if city not in cities:
         unavailable.append(city)
     cities.setdefault(city, []).extend(programme(city, checked.date().isoformat()))
-data = dict(source=url, checked=checked.isoformat(), items=supplement(events),
+madrid = supplement(events)
+for plan in madrid:
+    slug = {'50486158':'los-muppets-0','50486156':'el-tour-de-los-muppets'}.get(plan['id'])
+    if slug and not plan['time']:
+        plan.update(time='18:00', venue='Cineteca Madrid · Sala Azcona',
+                    link='https://www.mataderomadrid.org/programacion/'+slug,
+                    desc=plan['desc'].replace('&amp;gt;', ''), reviewed='29 dic 2026',
+                    sourceName='Ayuntamiento de Madrid y Matadero Madrid')
+madrid.extend(programme('madrid',checked.date().isoformat()))
+data = dict(source=url, checked=checked.isoformat(), items=madrid,
             cities=cities, unavailable=unavailable, playgrounds=playgrounds())
 pathlib.Path('site/data.json').write_text(json.dumps(data, ensure_ascii=False))

@@ -31,12 +31,16 @@ const localGuides={
   ['L’ETNO','https://letno.dival.es/es'],
   ['Visit València · Guía familiar',tourismVLC],
   ['Escalante Centre Teatral','https://escalantecentreteatral.dival.es/programacion/temporada-actual'],
+  ['CaixaForum València','https://caixaforum.org/es/valencia'],
+  ['IVC · Datos abiertos','https://dadesobertes.gva.es/es/dataset/cul-agc-ivc'],
   ['IVAM · Actividades','https://ivam.es/es/actividades/']
  ],
  donostia:[
   ['Gabonak Zuretzat · Actividades infantiles','https://www.donostia.eus/es/gobierno-administracion/estructura-municipal/areas-organismos-municipales/servicio-promocion-social-educacion/area-juventud/programas/gabonak-zuretzat-haurrak'],
   ['Donostia Kultura · Teatro infantil','https://www.donostiakultura.eus/es/infantil/teatro-infantil'],
   ['San Sebastián Turismo',tourismSS],
+  ['Fundación Cristina Enea','https://www.cristinaenea.eus/es/agenda'],
+  ['Kutxa Fundazioa','https://kutxafundazioa.eus/es/agenda'],
   ['Kulturklik · Agenda cultural','https://opendata.euskadi.eus/catalogo/-/kulturklik-agenda-cultural/']
  ]
 }
@@ -59,7 +63,7 @@ function localPlans(start,end){
    if(open>end) return
   }
   const free=cat===0||cat===4
-  const sourceName=link.includes('valencia.es/')?'Ayuntamiento de València':
+  const sourceName=link.includes('www.valencia.es/')?'Ayuntamiento de València':
    link.includes('donostia.eus/')?'Ayuntamiento de San Sebastián':
    link.includes('santelmomuseoa')?'Museo San Telmo':
    free?(city==='valencia'?'Visit València':'San Sebastián Turismo'):title
@@ -77,7 +81,7 @@ function localPlans(start,end){
   add('malvarrosa','Paseo por la Malvarrosa','Paseo marítimo','sea',39.478,-0.324,'Recorred la playa y buscad las zonas de juego junto al paseo.',tourismVLC)
   add('turia','En bici por el Turia','Puente de las Flores','bike',39.471,-0.363,'Ruta con vuestras bicis por los caminos del antiguo cauce.','https://blog.visitvalencia.com/jardin-del-turia-el-corazon-verde-de-valencia',4)
   add('ocean','Oceanogràfic','Ciutat de les Arts i les Ciències','fish',39.453,-0.348,'Recorred los acuarios y el túnel submarino. Consultad los precios para vuestra fecha.','https://www.oceanografic.org/planifica-tu-visita/tarifas-y-horarios/',3)
-  add('bioparc','BIOPARC Valencia','Avenida Pío Baroja','animals',39.479,-0.407,'Descubrid las especies de la sabana y los bosques de Madagascar.','https://bioparcvalencia.es/prepara-tu-visita/informacion-de-interes/faqs/',3)
+  add('bioparc','BIOPARC Valencia','Avenida Pío Baroja','animals',39.479,-0.407,'Descubrid las especies de la sabana y los bosques de Madagascar.','https://bioparcvalencia.es/prepara-tu-visita/agenda-bioparc/',3)
   add('ivam','IVAM','Guillem de Castro, 118','art',39.48,-0.383,'Consultad la programación de talleres y visitas familiares para elegir sesión y edad.','https://ivam.es/es/actividades/',2)
  }else{
   add('igeldo','Funicular y atracciones de Igeldo','Plaza del Funicular','play',43.32,-2.004,'Subid en funicular al mirador. El parque y el funicular tienen calendarios distintos. Consultad el día de la visita.','https://www.monteigueldo.es/organiza-tu-visita/',1)
@@ -119,6 +123,7 @@ const km=p=>dist(p)==null?'':dist(p).toFixed(1).replace('.',',')+' km'
 const age=p=>p.lo?(p.hi===17?p.lo+'+ años':p.lo+'–'+p.hi+' años'):'Familiar'
 const when=p=>p.checkHours?'Consultar días y horarios':p.flex?(p.day===p.end?fmt(p.day,{day:'numeric',month:'short'}):fmt(p.day,{day:'numeric',month:'short'})+' – '+fmt(p.end,{day:'numeric',month:'short'}))+' · A tu aire':fmt(p.day,{weekday:'short',day:'numeric',month:'short'}).replace(/^./,a=>a.toUpperCase())+' · '+(p.time||'Ver horario')
 function familyPrice(p){
+ if(p.id.startsWith('madrid-dino-arte-')&&ages.length>3) return null
  if(p.adultRate!=null){
   return 2*p.adultRate+ages.reduce((total,age)=>total+(age<p.childLimit?p.childRate:p.olderRate),0)
  }
@@ -305,7 +310,7 @@ function about(){
  <div class="actions">
  <a href="https://datos.madrid.es/egob/catalogo/206974-0-agenda-eventos-culturales-100.json" target="_blank" rel="noopener">Ayuntamiento</a>
  <a href="https://teatrotiteresretiro.es/programacion/" target="_blank" rel="noopener">Teatro de Títeres</a></div>
- <p>Revisamos a mano los paseos de esMadrid, las tarifas del Museo Nacional de Ciencias Naturales y las funciones de Grupo Smedia.</p>`:`<p>${city==='valencia'?'Contrastamos el catálogo de Escalante con sesiones para público general revisadas a mano. Los paseos proceden de Visit València.':'Consultamos la agenda de Kulturklik (Open Data Euskadi) y contrastamos funciones con Donostia Kultura. Los paseos proceden de San Sebastián Turismo.'}</p>
+ <p>Revisamos a mano los paseos de esMadrid, las sesiones de Matadero y del Museo Nacional de Ciencias Naturales y las funciones de Grupo Smedia.</p>`:`<p>${city==='valencia'?'Consultamos los datos abiertos del Institut Valencià de Cultura (CC BY) y revisamos talleres del IVAM y CaixaForum. Contrastamos el catálogo de Escalante con sesiones para público general revisadas a mano. Los paseos proceden de Visit València.':'Consultamos la agenda y la API de Kulturklik (Open Data Euskadi), revisamos talleres de Cristina Enea y contrastamos funciones con Donostia Kultura. Los paseos proceden de San Sebastián Turismo.'}</p>
  <p>Revisamos a mano los programas municipales y los planes permanentes. Los puntos de juego proceden del catálogo de datos abiertos de cada ayuntamiento.</p>
  <p>${db?.cities?.[city]&&!db.unavailable?.includes(city)?'Última consulta del catálogo · '+stamp():'Catálogo temporalmente sin verificar'}. Comprueba los horarios de las visitas permanentes con cada centro.</p>`}
  <p>Las fotos son ilustrativas. Las edades y los espacios son orientativos. Calculamos la distancia desde ${cities[city].center} y el precio para dos adultos y tus peques.</p>
