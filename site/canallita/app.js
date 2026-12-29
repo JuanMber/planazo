@@ -78,25 +78,29 @@ function show(html){
  modal.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
+const sources={newtable:'NewTable',wine:'The Wine Place',vino:'Vino & Compañía',turismo:'San Sebastián Turismo',akuarela:'Clubs in Valencia',tardeo:'Lost in World',cocktails:'Top Cocktail Bars'}
 function detail(n){
  const p=data[n],where=$('#location span').textContent
  past=[p.id,...past.filter(id=>p.id!==id)].slice(0,80);save('past',past)
  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.date?p.zone:p.name)+' '+where)
  const msg='¿Nos apuntamos? '+p.name+' · '+p.zone+', '+where+' '+date(p)+'\n'+p.link+'\nMás planes en '+new URL('./',location.href)
  show(`<img src="img/${p.pic}.webp" alt=""><div class="box"><h2>${p.name}</h2><small>${p.zone} · ${where} · ${p.tag}</small>${p.date?'<strong>'+date(p)+' · '+p.date.slice(0,4)+'</strong>':''}<p>${p.desc}</p>
- <small>Foto ilustrativa. Consulta disponibilidad${p.c===4?' y condiciones de acceso':''} en origen.</small>
- <a class="cta" target="_blank" rel="noopener" href="${p.link}">Ver ${p.date?'evento':'fuente'} y reservas ${icon('arrow-up-right')}</a>
+ <small>${p.source?'Agenda automática · '+sources[p.source]+'<br>':''}Foto ilustrativa. Consulta disponibilidad${p.c===4?' y condiciones de acceso':''} en origen.</small>
+ <a class="cta" target="_blank" rel="noopener" href="${p.link}">Ver ${p.date?'evento':'fuente'} ${icon('arrow-up-right')}</a>
  <div class="between"><a target="_blank" rel="noopener" href="${map}">${icon('map-pin')} Mapa</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${icon('share-2')} WhatsApp</a>${heart(p)}</div></div>`)
 }
-$('#info').onclick=()=>show(`<div class="box"><h2>Cómo elegimos</h2><p>Selección editorial de aperturas, barras reconocidas y clásicos locales. Contrastamos fichas de locales y organizadores con guías como Michelin, Repsol y las oficinas de turismo.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Revisión del 29 de diciembre de 2026. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
+$('#info').onclick=()=>show(`<div class="box"><h2>Cómo elegimos</h2><p>Selección editorial de aperturas, barras reconocidas y clásicos locales. Contrastamos fichas de locales y organizadores con guías como Michelin, Repsol y las oficinas de turismo.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Selección inicial del 29 de diciembre de 2026 y revisión diaria de agendas y guías. Las fichas automáticas llevan el nombre de la fuente. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
-$('#install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;return}show('<div class="box"><h2>Instalar Canallita</h2><p>En Safari, toca Compartir y elige «Añadir a pantalla de inicio». En Chrome, abre el menú y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div>')}
-if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(r=>{
- const prompt=()=>{if(!r.waiting)return;$('#update').hidden=false;$('#update button').onclick=()=>r.waiting.postMessage('install')}
+$('#install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;return}show('<div class="box"><h2>Instalar Canallita</h2><p>En Android abre este enlace en Chrome, fuera de otras apps. En Safari, toca Compartir y elige «Añadir a pantalla de inicio». En Chrome, abre el menú y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div>')}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
+ let controlled=navigator.serviceWorker.controller?.scriptURL===new URL('sw.js',location.href).href
+ const prompt=()=>{if(!r.waiting||!r.active)return;$('#update').hidden=false;$('#update button').onclick=()=>r.waiting.postMessage('install')}
  prompt()
  r.onupdatefound=()=>{const worker=r.installing;worker.onstatechange=()=>{if(worker.state==='installed'&&r.active)prompt()}}
- navigator.serviceWorker.oncontrollerchange=()=>{if(!$('#update').hidden)location.reload()}
- window.addEventListener('focus',()=>r.update())
+ navigator.serviceWorker.oncontrollerchange=()=>{if(controlled)location.reload();controlled=true}
+ const checkUpdate=()=>r.update().catch(()=>{})
+ setInterval(checkUpdate,300000)
+ window.addEventListener('focus',checkUpdate)
 }).catch(console.warn)
 async function load(){
  try{const rows=await(await fetch('planes.json',{cache:'no-store'})).json()
@@ -104,4 +108,5 @@ async function load(){
  catch{if(!data.length)$('#cards').innerHTML='<button onclick="load()">Reintentar carga</button>'}
 }
 load()
+setInterval(()=>{if(!modal.open)load()},900000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!modal.open)load()})

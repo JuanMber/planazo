@@ -22,8 +22,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 -m unittest && python3 editorial.py
       - run: python3 agenda.py
+      - run: python3 canallita.py --build
       - run: sed -i "s/BUILD_ID/${{ hashFiles('site/**', '!site/data.json', '!site/canallita/**') }}/" site/sw.js
-      - run: sed -i "s/BUILD_ID/${{ hashFiles('site/canallita/**', '!site/canallita/planes.json') }}/" site/canallita/sw.js
+      - run: sed -i "s/BUILD_ID/${{ hashFiles('site/switch.js', 'site/canallita/**', '!site/canallita/planes.json') }}/" site/canallita/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

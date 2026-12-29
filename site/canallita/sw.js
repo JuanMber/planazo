@@ -2,7 +2,7 @@ const key='canallita-BUILD_ID'
 self.oninstall=e=>e.waitUntil((async()=>{
  const c=await caches.open(key)
  const plans=await(await fetch('planes.json',{cache:'reload'})).json()
- await c.addAll([...new Set(['./','index.html','app.js','style.css','icons.svg','logo.svg','planes.json','app.webmanifest','normal.woff2','italic.woff2','../fonts/dm-sans-latin-wght-normal.woff2',...plans.map(p=>'img/'+p.pic+'.webp')])].map(path=>new Request(path,{cache:'reload'})))
+ await c.addAll([...new Set(['./','index.html','../switch.js','app.js','style.css','icons.svg','logo.svg','planes.json','app.webmanifest','normal.woff2','italic.woff2','../fonts/dm-sans-latin-wght-normal.woff2',...plans.map(p=>'img/'+p.pic+'.webp')])].map(path=>new Request(path,{cache:'reload'})))
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const id of await caches.keys())if(id.startsWith('canallita-')&&id!==key)await caches.delete(id)

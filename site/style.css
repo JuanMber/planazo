@@ -105,3 +105,5 @@ body:is([data-city=valencia],[data-city=donostia]) #hero{
 .passCount{position:absolute;top:calc(100cqw / 1.78 - 38px);left:12px;border-radius:20px;padding:4px 10px;background:#172e42e8;color:white;font-size:13px}
 article{container-type:inline-size}
 .passCount:hover{background:var(--teal);color:white}
+
+.apps{background:#00786e;color:white}.apps .wrap{display:flex;align-items:center;justify-content:space-between;height:36px}.apps a,.apps button,.apps a:hover,.apps button:hover{font:650 13px DM,sans-serif;color:white}.apps a:hover,.apps button:hover{text-decoration:underline}

@@ -1,1 +1,22 @@
-{"name":"Canallita · Comer, beber y bailar","short_name":"Canallita","start_url":"./","scope":"./","display":"standalone","theme_color":"#931931","background_color":"#fffcf7","icons":[{"src":"icon192.png","sizes":"192x192","type":"image/png"},{"src":"icon512.png","sizes":"512x512","type":"image/png"}]}
+{
+  "name": "Canallita · Comer, beber y bailar",
+  "short_name": "Canallita",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#931931",
+  "background_color": "#fffcf7",
+  "icons": [
+    {
+      "src": "icon192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./"
+}

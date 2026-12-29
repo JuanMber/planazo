@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fffcf7"><title>Canallita · Comer, beber y bailar</title>
-<link rel="icon" href="logo.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon192.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body>
+<link rel="icon" href="logo.svg"><link rel="manifest" href="app.webmanifest"><link rel="apple-touch-icon" href="icon192.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="../switch.js"></script></head>
+<body><div class="apps"><div class="wrap"><a href="../">⇄ &nbsp; Ir a Planazo</a><button onclick="document.querySelector('#install').click()">↓ &nbsp; Instalar Canallita</button></div></div>
 <header><div class="wrap"><button id="brand"><img src="logo.svg" alt="">Canallita</button><nav></nav><label class="picker" id="location"><select aria-label="Ciudad"><option value="M">Madrid</option><option value="V">Valencia</option><option value="S">San Sebastián</option></select></label></div></header>
 <main class="wrap">
 <section id="hero" aria-label="Recomendaciones destacadas"></section>
@@ -11,5 +11,5 @@
 <section id="cards" aria-live="polite">Cargando planes…</section>
 <footer><button id="info">Cómo elegimos los planes</button><button id="install">Instalar Canallita</button></footer>
 </main>
-<dialog></dialog><div id="update" hidden>Hay una nueva versión <button>Actualizar</button></div>
+<dialog></dialog><div id="update" hidden>Nueva versión <button>Actualizar</button> <button onclick="this.parentNode.hidden=true">Más tarde</button></div>
 </body></html>

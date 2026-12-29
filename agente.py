@@ -25,7 +25,7 @@ BOT = 'Planazo/1.0 (+https://github.com/JuanMber/planazo)'
 CANCEL = re.compile(r'\b(cancelad[ao]|suspendid[ao]|aplazad[ao]|agotad[ao]s?|sin plazas|bertan behera)\b',re.I)
 
 
-def ranker():
+def ranker(prompts=None):
     import numpy as np
     import onnxruntime as ort
     from tokenizers import Tokenizer
@@ -43,7 +43,7 @@ def ranker():
         vectors = (out * mask[:,:,None]).sum(axis=1)
         return vectors / np.maximum(np.linalg.norm(vectors,axis=1,keepdims=True),1e-8)
 
-    targets = encode(['Taller infantil de arte y ciencia para familias con niños y niñas',
+    targets = encode(prompts or ['Taller infantil de arte y ciencia para familias con niños y niñas',
                       'Teatro, juegos y espectáculos infantiles', 'Excursiones en familia para niños',
                       'Conferencia para profesionales y formación de adultos'])
     def score(pairs):
