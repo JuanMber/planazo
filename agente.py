@@ -70,7 +70,7 @@ def parse(city, link, soup):
         venue = clean(soup.select_one('.adicional p')).split('Lugar:')[-1].strip()
         if not clean(soup.select_one('.adicional p')).startswith('Lugar:') or not venue or '@' in venue or len(venue)>90:
             return None
-        if 'excursiones' in clean(soup.select_one('.info')).lower():
+        if 'excursiones' in clean(soup.select_one('.info')).lower() or 'recorrido en busca' in text.lower():
             category,img='Aire libre y naturaleza','trees'
         else:
             img='craft'
@@ -100,7 +100,7 @@ def parse(city, link, soup):
                 for days,month in re.findall(r'\b(\d{1,2}(?:(?:, | y )\d{1,2})*) (?:de )?('+'|'.join(MONTHS)+r')\b',part):
                     for day in re.findall(r'\d+',days):
                         dates.append(datetime(int(year),MONTHS.index(month)+1,int(day)).date())
-    if CANCEL.search(title):
+    if CANCEL.search(title) or re.search(r'actividad (?:cancelada|suspendida|aplazada)|todas las plazas agotadas',text,re.I):
         return 'cancel'
     sessions = sorted({f'{d} {clock}' for d in dates if TODAY<=d<LIMIT})
     if not sessions or not re.search(r'\b(familias?|familiar|infantil|niños|niñas|bebés)\b',title+' '+text,re.I):
@@ -123,12 +123,15 @@ def parse(city, link, soup):
     rate = re.search(r'(\d+(?:,\d+)?) (?:euros|€) por familia',text,re.I)
     if rate:
         desc += ' Tarifa familiar de '+rate[1]+' €. Consulta las condiciones del grupo.'
+    deposit = re.search(r'Fianza de (\d+) euros',text,re.I)
+    if deposit:
+        desc += ' Fianza de '+deposit[1]+' €.'
     lang = re.search(r'Idioma: (castellano / valenciano|castellano|euskera|valenciano)',text,re.I)
     if lang:
         desc += ' En '+lang[1].lower()+'.'
     return dict(city=city,sourceName=source,link=link,title=title,venue=venue,cat=category,img=img,
                 slug=urlsplit(link).path.strip('/').split('/')[-1][:80],sessions=sessions,
-                desc=desc,verified=str(TODAY),reservation=bool(re.search('reserva previa|inscripciones:',text,re.I)),
+                desc=desc,verified=str(TODAY),reservation=bool(re.search('reserva previa|inscripciones',text,re.I)),
                 price=0 if re.search(r'actividad gratuita\b',text,re.I) else None,**limits)
 
 
@@ -170,7 +173,7 @@ def review(city, score, previous):
     robots = RobotFileParser()
     robots.parse(fetch(urljoin(index,'/robots.txt')).splitlines())
     def read(url):
-        if not robots.can_fetch(BOT,url):
+        if urlsplit(url).netloc!=urlsplit(index).netloc or not robots.can_fetch(BOT,url):
             raise ValueError('robots.txt')
         time.sleep(max(2,robots.crawl_delay(BOT) or 0))
         return fetch(url)

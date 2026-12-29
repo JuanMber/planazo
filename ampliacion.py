@@ -137,9 +137,11 @@ def programme(city, today):
             ('arte-berri','Arte berri on!',4,'11:00',5,'Cread un calendario con hojas, frutos y pigmentos naturales.')]:
             add(key,title,'Cristina Enea',enea,[day],time,desc,ART,'craft',age,
                 price=None,booking=True,source='Fundación Cristina Enea')
-        add('ulia','Adornos comestibles para aves','Centro de Interpretación de Ulia',enea,
-            [3,4],'11:00','Preparad un banquete para las aves. Taller abierto hasta las 14 h, sin inscripción.',
-            ART,'bird',price=None,source='Fundación Cristina Enea')
+        for day,ref in [(2,11834),(3,11835)]:
+            link = f'https://www.cristinaenea.eus/es/agenda/{ref}-gabonak-zuretzat-adornos-comestibles-taller-infantil-abierto'
+            add('ulia','Adornos comestibles para aves','Centro de Interpretación de Ulia',link,
+                [day],'11:00','Preparad un banquete para las aves. Taller abierto hasta las 14 h, sin inscripción.',
+                ART,'bird',price=None,source='Fundación Cristina Enea')
         add('arcco','Fotomatón de Navidad','Centro Comercial ARCCO',GABONAK,[2],'17:00',
             'Hasta las 19:30. Entrada libre hasta completar aforo.',img='king')
         add('amarra','Amarru · Magia con Tor','Haurtxoko Intxaurrondo',GABONAK,[2],'17:00',

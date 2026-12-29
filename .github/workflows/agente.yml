@@ -26,7 +26,7 @@ jobs:
           curl --retry 2 -fsSL "$base/onnx/model_quantized.onnx" -o modelo/model.onnx
           curl --retry 2 -fsSL "$base/tokenizer.json" -o modelo/tokenizer.json
           sha256sum -c modelo.sha256
-      - run: python -m unittest && python -u agente.py
+      - run: python -m unittest && python -m unittest pruebas_agente && python -u agente.py
       - uses: actions/upload-artifact@v4
         with:
           name: propuestas
