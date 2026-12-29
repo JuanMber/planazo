@@ -1,0 +1,56 @@
+name: Revisar agendas familiares
+on:
+  schedule:
+    - cron: '37 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: revision-diaria
+jobs:
+  revisar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install onnxruntime==1.22.1 tokenizers==0.21.4 beautifulsoup4==4.13.4
+      - name: Preparar MiniLM multilingüe
+        run: |
+          mkdir modelo
+          base=https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2/resolve/2c4055b12046f11709e9df2c122e59ffbdc2f900
+          curl --retry 2 -fsSL "$base/onnx/model_quantized.onnx" -o modelo/model.onnx
+          curl --retry 2 -fsSL "$base/tokenizer.json" -o modelo/tokenizer.json
+          sha256sum -c modelo.sha256
+      - run: python -m unittest && python -u agente.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: propuestas
+          path: automatico.json
+          retention-days: 3
+  guardar:
+    needs: revisar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: propuestas
+          path: propuestas
+      - name: Validar y guardar solo la agenda
+        run: |
+          cp propuestas/automatico.json automatico.json
+          python3 editorial.py
+          git add -- automatico.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Actualizar sesiones familiares verificadas' -- automatico.json
+            git push origin HEAD:main
+          fi

@@ -70,7 +70,23 @@ def merge(groups, data, today):
 
 
 def apply_agenda(madrid,cities,today):
-    merge({'madrid':madrid,**cities},json.loads(Path('editorial.json').read_text()),today)
+    groups = {'madrid':madrid,**cities}
+    auto = json.loads(Path('automatico.json').read_text())
+    check(not auto['cancelled'], 'El agente solo puede retirar sus propias sesiones')
+    check(len(auto['events']) <= 108, 'Demasiadas propuestas')
+    for row in auto['events']:
+        check(len(row['sessions'])<=60, 'Demasiadas sesiones')
+        # Los calendarios manuales pueden usar un título abreviado o una noticia común.
+        listings = groups[row['city']]
+        row['sessions'] = [s for s in row['sessions'] if not any(
+            s == p['day']+' '+(p.get('time') or '') and
+            (p.get('link')==row['link'] or
+             ('gabonak-zuretzat' in row['link'] and
+              p.get('sourceName')=='Fundación Cristina Enea'))
+            for p in listings)]
+    auto['events'] = [r for r in auto['events'] if r['sessions']]
+    merge(groups,auto,today)
+    merge(groups,json.loads(Path('editorial.json').read_text()),today)
 
 
 if __name__ == '__main__':
