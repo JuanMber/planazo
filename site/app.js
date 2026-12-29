@@ -69,7 +69,7 @@ function localPlans(start,end){
    free?(city==='valencia'?'Visit València':'San Sebastián Turismo'):title
   plans.push({id:city+'-'+id,city,title,venue,img,lat,lon,desc,link,sourceName,cat:cats[cat],
    day:start,end,lo:0,hi:17,reviewed:'29 dic 2026',outside:free||['bioparc','igeldo','olla'].includes(id),
-   price:free?0:null,flex:free,checkHours:!free,walk:free})
+   price:free?0:null,flex:free,checkHours:!free})
  }
  if(city==='valencia'){
   add('fallas','Los ninots del Museo Fallero','Plaza de Monteolivete','craft',39.458,-0.356,'Buscad las figuras que se salvaron del fuego y elegid vuestra favorita.','https://cultural.valencia.es/es/museu/museo-fallero/',2)
@@ -108,10 +108,10 @@ function permanent(){
  ['lago','Ruta por la Casa de Campo','Lago de la Casa de Campo','trees','casa-de-campo',40.417,-3.735,'Dad una vuelta al lago y buscad el embarcadero. Podéis llegar en metro hasta Lago.'],
  ['retiro','Paseo por El Retiro','Estanque Grande','park','parque-del-retiro',40.417,-3.684,'Buscad las esfinges del monumento a Alfonso XII y rodead el Estanque Grande. Las barcas se pagan aparte.'],
  ['bici','En bici por Madrid Río','Puente de Segovia','bike','madrid-rio',40.414,-3.721,'Ruta libre junto al río con vuestras propias bicis.']
- ].map(([id,title,venue,img,path,lat,lon,desc])=>({id,title,venue,img,link:parkUrl+path,lat,lon,desc,cat:cats[id==='bici'?4:0],lo:0,hi:17,price:0,outside:true,flex:true,day:start,end,walk:true}))
+ ].map(([id,title,venue,img,path,lat,lon,desc])=>({id,title,venue,img,link:parkUrl+path,lat,lon,desc,cat:cats[id==='bici'?4:0],lo:0,hi:17,price:0,outside:true,flex:true,day:start,end}))
  let open=start
  while(open<=end&&(date(open).getUTCDay()===1||['01-01','01-06','05-01','12-25'].includes(open.slice(5))))open=shift(open,1)
- if(open<=end)parks.push({id:'museo',title:'Museo de Ciencias Naturales',venue:'Paseo de la Castellana',img:'animals',cat:cats[2],day:open,time:'10:00',lo:0,hi:17,price:14+3.5*ages.filter(a=>a>=4).length,lat:40.44,lon:-3.69,walk:true,link:'https://www.mncn.csic.es/es/visitanos/localizacion-y-horario',desc:'Descubrid fósiles y animales. Hora sugerida. Estimación para dos adultos a 7 € y menores desde 4 años a 3,50 €. Consultad excepciones y descuentos.'})
+ if(open<=end)parks.push({id:'museo',title:'Museo de Ciencias Naturales',venue:'Paseo de la Castellana',img:'animals',cat:cats[2],day:open,time:'10:00',lo:0,hi:17,price:14+3.5*ages.filter(a=>a>=4).length,lat:40.44,lon:-3.69,link:'https://www.mncn.csic.es/es/visitanos/localizacion-y-horario',desc:'Descubrid fósiles y animales. Hora sugerida. Estimación para dos adultos a 7 € y menores desde 4 años a 3,50 €. Consultad excepciones y descuentos.'})
  return parks
 }
 function dist(p){
@@ -140,7 +140,6 @@ function match(p){
  &&(!+f.zone||!!p.outside===(+f.zone===1))
  &&(!+f.cost||familyPrice(p)!=null&&familyPrice(p)<=[0,0,20,40][f.cost])
  &&(!+f.distance||dist(p)!=null&&dist(p)<=[0,2,5,10][f.distance])
- &&(!f.walk||p.walk)&&(!f.free||p.flex)
 }
 const priority=['50149587','rio','50513166','lago','retiro','50492785','50477223','50487204','50486477','museo']
 function rank(p){
@@ -290,8 +289,6 @@ function filterDialog(){
  ${select('zone','Espacio',['Todos','Exterior','Interior estimado'])}
  ${select('cost','Presupuesto familiar',['Sin límite','Solo gratis','Hasta 20 €','Hasta 40 €'])}
  ${select('distance','Distancia en línea recta desde '+cities[city].center,['Cualquiera','Hasta 2 km','Hasta 5 km','Hasta 10 km'])}
- <label><input type="checkbox" name="walk" ${filters.walk?'checked':''}> Acceso sin coche confirmado</label>
- <label><input type="checkbox" name="free" ${filters.free?'checked':''}> Solo sin reserva confirmada</label>
  <button class="cta">Aplicar filtros</button></form><button onclick="filters={};modal.close();go(0)">Limpiar filtros</button>`)
 }
 function holiday(){
