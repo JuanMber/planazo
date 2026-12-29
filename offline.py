@@ -13,6 +13,8 @@ for path in root.glob('fonts/*.woff2'):
     css=css.replace(str(path.relative_to(root)),uri(path.relative_to(root),'font/woff2'))
 css=css.replace('madrid.svg',uri('madrid.svg','image/svg+xml'))
 html=re.sub('<link[^>]+>|<script.*?</script>','',html)
+for image in ('sea','coast'):
+    css=css.replace('img/'+image+'.webp',uri('img/'+image+'.webp','image/webp'))
 html=html.replace('</head>','<style>'+css+'</style></head>')
 html=html.replace('<body>','<body>'+(root/'icons.svg').read_text().replace('<svg ','<svg style="display:none" '))
 html=html.replace('logo.svg',uri('logo.svg','image/svg+xml'))

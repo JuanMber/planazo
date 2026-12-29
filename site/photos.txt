@@ -11,3 +11,7 @@ bike.webp https://images.unsplash.com/photo-1476480862126-209bfaa8edc8
 park.webp https://images.unsplash.com/photo-1502086223501-7ea6ecd79368
 craft.webp https://images.unsplash.com/photo-1499892477393-f675706cbe6e
 music.webp https://images.unsplash.com/photo-1465847899084-d164df4dedc6
+sea.webp https://images.unsplash.com/photo-1507525428034-b723cf961d3e
+fish.webp https://images.unsplash.com/photo-1546026423-cc4642628d2b
+science.webp https://images.unsplash.com/photo-1532094349884-543bc11b234d
+coast.webp https://images.unsplash.com/photo-1473116763249-2faaef81ccda
