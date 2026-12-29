@@ -54,7 +54,19 @@ def valencia(catalog):
 def donostia(events):
     # Additional family shows verified in Donostia Kultura's children's programme.
     reviewed = {'musu-bete-urte': ('Musu bete urte', 3),
-                'atearen-bestaldean': ('Atearen bestaldean', 2)}
+                'atearen-bestaldean': ('Atearen bestaldean', 2),
+                'ene-kantak-amagoia-dragoia-donostiasan-sebastian-': ('Amagoia Dragoia · Ene Kantak', 2),
+                'scrooge-eta-mamuak': ('Scrooge eta mamuak', 6),
+                'bidutzi': ('Bidutzi', 3),
+                'magiaz-blai': ('Magiaz blai', 4),
+                'kidam-eta-trapuzko-superheroia': ('Kidam eta trapuzko superheroia', 0),
+                'amama-irrifarreen-ondarea': ('Amama · Irrifarreen ondarea', 0),
+                'debestof': ('Debestof', 3),
+                'metabasis': ('Metábasis', 0),
+                '104-haurra': ('104. Haurra', 5),
+                'gota': ('Gota', 4),
+                'lamiaren-ispilua': ('Lamiaren ispilua', 2),
+                'noa-uy-uy-uy': ('Noa, uy, uy, uy', 2)}
     for entry in events:
         if entry.get('eventTownName') != 'Donostia / San Sebastián':
             continue
@@ -82,6 +94,8 @@ def donostia(events):
         for time in dict.fromkeys(times or ['']):
             plan = performance('donostia', key, title, entry['placename'], day, time.zfill(5) if time else '',
                                link, 'Kulturklik · Open Data Euskadi', age)
+            if key == 'noa-uy-uy-uy':
+                plan['hi'] = 6
             if entry['eventPrice'].lower() in ('gratis','gratuito','libre'):
                 plan['price'] = 0
             if entry['eventLanguages']:

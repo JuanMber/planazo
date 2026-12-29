@@ -1,5 +1,5 @@
 """Madrid family events from public feeds and reviewed listings."""
-from ampliacion import playgrounds, programme
+from ampliacion import programme
 from ciudades import regional_agendas
 from fuentes import supplement
 import json,re,sys,urllib.request,datetime,pathlib
@@ -45,5 +45,5 @@ for city in ('valencia', 'donostia'):
         unavailable.append(city)
     cities.setdefault(city, []).extend(programme(city, checked.date().isoformat()))
 data = dict(source=url, checked=checked.isoformat(), items=supplement(events),
-            cities=cities, unavailable=unavailable, playgrounds=playgrounds())
+            cities=cities, unavailable=unavailable)
 pathlib.Path('site/data.json').write_text(json.dumps(data, ensure_ascii=False))
