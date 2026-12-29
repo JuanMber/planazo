@@ -8,7 +8,8 @@
     "ages": "12",
     "pic": 1,
     "link": "https://salmonguru.es/",
-    "desc": "Cócteles de Diego Cabrera y presentaciones inesperadas en el barrio de las Letras. Empieza por la barra y deja que te recomienden según tus gustos."
+    "desc": "Cócteles de Diego Cabrera y presentaciones inesperadas en el barrio de las Letras. Empieza por la barra y deja que te recomienden según tus gustos.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -19,7 +20,8 @@
     "ages": "12",
     "pic": 6,
     "link": "https://los33.net/",
-    "desc": "Una cena alrededor del fuego en la plaza de las Salesas. Pide el bikini a la brasa para compartir antes de pasar a los cortes de carne."
+    "desc": "Una cena alrededor del fuego en la plaza de las Salesas. Pide el bikini a la brasa para compartir antes de pasar a los cortes de carne.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -30,7 +32,8 @@
     "ages": "13",
     "pic": 9,
     "link": "https://www.bartrafalgar.es/",
-    "desc": "Una barra con aire de otra época en la esquina de Alburquerque con Palafox. Buen punto de encuentro para picar y alargar la sobremesa."
+    "desc": "Una barra con aire de otra época en la esquina de Alburquerque con Palafox. Buen punto de encuentro para picar y alargar la sobremesa.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -40,8 +43,9 @@
     "tag": "House y electrónica",
     "ages": "1",
     "pic": 10,
-    "link": "https://www.lula.club/es/preguntas-frecuentes",
-    "desc": "Una pista grande en plena Gran Vía. Elige la noche por el cartel de DJs y comprueba la edad mínima de esa sesión."
+    "link": "https://www.lula.club/es",
+    "desc": "Una pista grande en plena Gran Vía. Elige la noche por el cartel de DJs y comprueba la edad mínima de esa sesión.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -51,8 +55,9 @@
     "tag": "Cócteles clásicos",
     "ages": "23",
     "pic": 23,
-    "link": "https://www.saborea-madrid.com/gastronomia/1862-dry-bar/",
-    "desc": "Una barra para redescubrir los clásicos en la calle del Pez. Si te gusta conversar con el bartender, intenta llegar pronto."
+    "link": "https://www.instagram.com/1862drybar/",
+    "desc": "Una barra para redescubrir los clásicos en la calle del Pez. Si te gusta conversar con el bartender, intenta llegar pronto.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -63,7 +68,8 @@
     "ages": "23",
     "pic": 14,
     "link": "https://www.fismuler.com/madrid/",
-    "desc": "Cocina de producto a un paso de Alonso Martínez. Deja hueco para la tarta de queso y consulta los platos del día."
+    "desc": "Cocina de producto a un paso de Alonso Martínez. Deja hueco para la tarta de queso y consulta los platos del día.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -74,7 +80,8 @@
     "ages": "23",
     "pic": 7,
     "link": "https://hermanosvinagre.com/bares/retiro",
-    "desc": "Aperitivo en Narváez con gildas, escabeches y una caña bien tirada. Perfecto para una parada antes de comer."
+    "desc": "Aperitivo en Narváez con gildas, escabeches y una caña bien tirada. Perfecto para una parada antes de comer.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -85,7 +92,8 @@
     "ages": "12",
     "pic": 8,
     "link": "https://marabuponzano.es/",
-    "desc": "Tras la entrada de un bar de Ponzano se esconde una sala para pasar de la cena a la pista. Mira la programación antes de reservar."
+    "desc": "Tras la entrada de un bar de Ponzano se esconde una sala para pasar de la cena a la pista. Mira la programación antes de reservar.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -96,7 +104,380 @@
     "ages": "23",
     "pic": 5,
     "link": "https://ultramarinosquintin.es/",
-    "desc": "Un comedor inspirado en los antiguos ultramarinos de Madrid. Para una comida larga en Jorge Juan con varios platos al centro."
+    "desc": "Un comedor inspirado en los antiguos ultramarinos de Madrid. Para una comida larga en Jorge Juan con varios platos al centro.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 3,
+    "name": "Citrus Cocktail Bar",
+    "zone": "La Seu",
+    "tag": "Coctelería de autor",
+    "ages": "12",
+    "pic": 1,
+    "link": "https://citruscocktailbar.com/",
+    "desc": "Un pequeño salón de inspiración art déco en la calle Santo Cáliz. Pide una versión de tu clásico favorito y disfruta de una copa sin prisa.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 1,
+    "name": "Lamonarracha",
+    "zone": "Pla del Remei",
+    "tag": "Fusión japonesa",
+    "ages": "12",
+    "pic": 20,
+    "link": "https://lamonarracha.com/restaurantes/",
+    "desc": "Cerca del Mercado de Colón, reúne a unos amigos y pedid varias piezas de sushi para compartir. Comparad los nigiris con los bocados calientes.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 2,
+    "name": "Casa Montaña",
+    "zone": "El Cabanyal",
+    "tag": "Bodega y tapas",
+    "ages": "23",
+    "pic": 0,
+    "link": "https://www.emilianobodega.com/",
+    "desc": "Bodega histórica entre toneles en el barrio marinero. Acércate por las conservas, las habas y la selección de vinos.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 4,
+    "name": "Oven Club",
+    "zone": "Gran Vía",
+    "tag": "House y techno",
+    "ages": "1",
+    "pic": 12,
+    "link": "https://oven-club.es/",
+    "desc": "Club de electrónica en Gran Vía de les Germanies. Mira el cartel de la cabina antes de elegir sesión.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 3,
+    "name": "Café Madrid",
+    "zone": "Sant Francesc",
+    "tag": "Agua de Valencia",
+    "ages": "23",
+    "pic": 17,
+    "link": "https://myrhotels.com/coctelerias/cafe-madrid/",
+    "desc": "Una copa en el lugar donde nació el Agua de Valencia. Ideal para compartir una jarra y conocer la historia de la receta.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 1,
+    "name": "La Salita",
+    "zone": "Ruzafa",
+    "tag": "Menú degustación",
+    "ages": "23",
+    "pic": 26,
+    "link": "https://www.anarkiagroup.com/",
+    "desc": "Begoña Rodrigo lleva la huerta valenciana a la alta cocina en una casa de Ruzafa. Una mesa para celebrar con tiempo.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 2,
+    "name": "Central Bar",
+    "zone": "El Mercat",
+    "tag": "Barra de mercado",
+    "ages": "13",
+    "pic": 15,
+    "link": "https://centralbar.es/",
+    "desc": "La barra de Ricard Camarena dentro del Mercado Central. Ve de día y pide uno de sus bocadillos de mercado.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 4,
+    "name": "Akuarela Playa",
+    "zone": "La Malvarrosa",
+    "tag": "Tardeo y clásicos",
+    "ages": "23",
+    "pic": 11,
+    "link": "https://akuarelaplaya.es/web/inicio/",
+    "desc": "Una pista junto a la playa para alargar la noche después de cenar en el paseo marítimo. Consulta las sesiones y reservados en la web de la sala.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 3,
+    "name": "Sybaris",
+    "zone": "Parte Vieja",
+    "tag": "Coctelería de autor",
+    "ages": "23",
+    "pic": 1,
+    "link": "https://sybariscocteleria.com/sybaris",
+    "desc": "Una barra de referencia en Perujoantxo para descubrir combinaciones de autor. Cuenta qué sabores prefieres y deja que te orienten.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 1,
+    "name": "Milla Lore 124",
+    "zone": "Ibaeta",
+    "tag": "Cocina contemporánea",
+    "ages": "12",
+    "pic": 6,
+    "link": "https://millalore124.es/",
+    "desc": "Una excursión a Ibaeta para probar la cocina vascofrancesa de dos antiguos alumnos del Basque Culinary Center. Buena opción para una comida tranquila de pescado.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 2,
+    "name": "Ganbara",
+    "zone": "Parte Vieja",
+    "tag": "Pintxos y setas",
+    "ages": "23",
+    "pic": 0,
+    "link": "https://www.ganbarajatetxea.com/presentacion",
+    "desc": "Una parada en San Jerónimo para probar setas de temporada y elegir pintxos de la barra. Mejor ir con margen si quieres sitio.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 4,
+    "name": "GU",
+    "zone": "La Concha",
+    "tag": "Club frente al mar",
+    "ages": "12",
+    "pic": 10,
+    "link": "https://gusansebastian.com/night-club/",
+    "desc": "Baila en el edificio del Real Club Náutico con la bahía de fondo. Revisa las noches de club y el acceso antes de ir.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 3,
+    "name": "Arraun",
+    "zone": "Parte Vieja",
+    "tag": "Cócteles creativos",
+    "ages": "13",
+    "pic": 19,
+    "link": "https://www.instagram.com/arrauncocktailbar/",
+    "desc": "Un local pequeño en la calle Ángel para pasar de los pintxos a los cócteles. Pide una mezcla de la casa.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 1,
+    "name": "Amelia",
+    "zone": "La Concha",
+    "tag": "Menú degustación",
+    "ages": "23",
+    "pic": 26,
+    "link": "https://www.ameliarestaurant.com/",
+    "desc": "La propuesta de Paulo Airaudo para una ocasión especial. Consulta el precio del menú y las opciones de maridaje antes de reservar.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 2,
+    "name": "Antonio Bar",
+    "zone": "Centro",
+    "tag": "Pintxos al momento",
+    "ages": "23",
+    "pic": 15,
+    "link": "https://antoniobar.com/",
+    "desc": "La tortilla de la calle Bergara es un buen motivo para empezar la ruta. Sigue con un pintxo caliente hecho al momento.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 4,
+    "name": "Bataplan",
+    "zone": "La Concha",
+    "tag": "Pista y sesiones DJ",
+    "ages": "1",
+    "pic": 12,
+    "link": "https://www.bataplandisco.com/",
+    "desc": "Un clásico del paseo de La Concha para acabar la noche. El ambiente cambia según la sesión, así que consulta la programación.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 3,
+    "name": "Angelita",
+    "zone": "Chueca",
+    "tag": "Vinos y cócteles",
+    "ages": "23",
+    "pic": 16,
+    "link": "https://madrid-angelita.es/es/",
+    "desc": "En la calle Reina, 4, puedes empezar con una copa de vino y terminar explorando la coctelería. Pregunta por las dos cartas antes de decidir dónde sentarte.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 3,
+    "name": "Osaka Madrid",
+    "zone": "Castellana",
+    "tag": "Barra nikkei",
+    "ages": "12",
+    "pic": 17,
+    "link": "https://osakanikkei.com/es/madrid-es/",
+    "desc": "Prueba el lado líquido de la cocina nikkei en Castellana, 36–38. Pide consejo en la barra para acompañar un tiradito con un cóctel.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 1,
+    "name": "Taka Madrid",
+    "zone": "Salesas",
+    "tag": "Japonesa de temporada",
+    "ages": "12",
+    "pic": 20,
+    "link": "https://takamadrid.com/reservas",
+    "desc": "Para una cena en pareja en Bárbara de Braganza, 12. Pregunta qué pescado está en su mejor momento y elige las piezas a partir de ahí.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 1,
+    "name": "Atelier L'Entrecôte",
+    "zone": "Salamanca",
+    "tag": "Entrecot al estilo francés",
+    "ages": "23",
+    "pic": 5,
+    "link": "https://atelierentrecote.com/reservas",
+    "desc": "Una mesa en Diego de León, 60 para quienes ya tienen claro que quieren carne. El plan gira en torno al entrecot, la salsa y las patatas.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 1,
+    "name": "Mecha",
+    "zone": "Salesas",
+    "tag": "Brasas y alta fidelidad",
+    "ages": "12",
+    "pic": 9,
+    "link": "https://www.mechamadrid.com/es/reservas",
+    "desc": "En Almirante, 11, la música tiene tanto protagonismo como la brasa. Ve con un grupo pequeño si quieres escuchar los discos entre plato y plato.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 1,
+    "name": "Gruppomimo",
+    "zone": "Manuel Becerra",
+    "tag": "Cocina italiana",
+    "ages": "13",
+    "pic": 15,
+    "link": "https://www.gruppomimo.com/es/nos-restaurants/gruppomimo-madrid",
+    "desc": "En la plaza de Manuel Becerra, 17. Un buen punto de encuentro para compartir antipasti y seguir con pasta o pizza.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 1,
+    "name": "Zuara Teburu",
+    "zone": "Castellana",
+    "tag": "Japonesa a la carta",
+    "ages": "23",
+    "pic": 25,
+    "link": "https://zuarasushi.com/teburu/",
+    "desc": "Dentro del hotel Hesperia, en Castellana, 57. Elige la reserva de Tēburu para comer en mesa y decidir los platos a tu ritmo.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 1,
+    "name": "Conclave",
+    "zone": "El Carme",
+    "tag": "Brasas italoespañolas",
+    "ages": "12",
+    "pic": 14,
+    "link": "https://conclavevalencia.com/",
+    "desc": "En Cónclave, en Cavallers, 10, el carbón y la leña unen dos cocinas. Si vais a compartir una pieza grande de carne, consultad al reservar.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 1,
+    "name": "Lotu",
+    "zone": "Centro",
+    "tag": "Clásicos de cocina",
+    "ages": "23",
+    "pic": 5,
+    "link": "https://www.lotusansebastian.com/es",
+    "desc": "Cena en el antiguo palco del Bellas Artes, en Urbieta, 61. Para una cita más informal, empieza por la barra del hotel a pie de calle.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 1,
+    "name": "Sala de Despiece",
+    "zone": "Chamberí",
+    "tag": "Barra gastronómica",
+    "ages": "12",
+    "pic": 28,
+    "link": "https://www.saladedespiece.com/",
+    "desc": "En Ponzano, 54, elige la barra para observar cómo terminan los platos. Un plan para dos con ganas de pedir por rondas.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 1,
+    "name": "Canalla Bistro",
+    "zone": "Ruzafa",
+    "tag": "Cocina viajera",
+    "ages": "12",
+    "pic": 6,
+    "link": "https://www.canallabistro.com/",
+    "desc": "En Maestro José Serrano, 5, Ricard Camarena mezcla sabores de distintos países. Compartid varios bocados o elegid uno de los menús.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 2,
+    "name": "La Viña",
+    "zone": "Parte Vieja",
+    "tag": "Bar y tarta de queso",
+    "ages": "23",
+    "pic": 28,
+    "link": "https://lavinarestaurante.com/comprar/tarta-de-queso-la-vina/",
+    "desc": "Termina la ruta de pintxos con una porción de tarta de queso. Para sentarte, busca el bar de la calle 31 de Agosto y distingue el obrador de Aldamar.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "M",
+    "c": 4,
+    "name": "Teatro Eslava",
+    "zone": "Sol",
+    "tag": "Sesiones de club",
+    "ages": "12",
+    "pic": 12,
+    "link": "https://teatroeslava.com/clubbing_/",
+    "desc": "Una pista en un antiguo teatro a dos pasos de Sol. Mira la sección Club para elegir una sesión de baile en Arenal, 11.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "V",
+    "c": 3,
+    "name": "Café de las Horas",
+    "zone": "La Seu",
+    "tag": "Agua de Valencia",
+    "ages": "23",
+    "pic": 23,
+    "link": "https://cafedelashoras.com/index.html",
+    "desc": "Pide una jarra para compartir en un salón con aire teatral, junto a la plaza de la Virgen. Buen final para una tarde por el centro.",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "c": 2,
+    "name": "Bodega Donostiarra",
+    "zone": "Gros",
+    "tag": "Barra de pintxos",
+    "ages": "13",
+    "pic": 7,
+    "link": "https://www.bodegadonostiarra.com/",
+    "desc": "Cruza el Urumea hacia Gros para abrir el apetito con un Indurain. Sigue con pintxos de la casa y raciones para compartir.",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -108,7 +489,8 @@
     "pic": 16,
     "link": "https://labodegadelosreyes.com/evento/el-turismo-y-el-vino/",
     "desc": "Recorrido por las zonas vinícolas españolas a través de sus copas. Consulta el programa y reserva plaza con la bodega.",
-    "date": "2027-01-19T20:00"
+    "date": "2027-01-19T20:00",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "M",
@@ -120,95 +502,8 @@
     "pic": 21,
     "link": "https://vinoycompania.com/eventos/cata-maridaje-con-quesos-%F0%9F%A7%80-62/",
     "desc": "Seis vinos y seis quesos artesanos en una cata guiada. Confirma la hora al reservar porque el texto general y la ficha de esta sesión difieren.",
-    "date": "2027-01-23T20:00"
-  },
-  {
-    "city": "V",
-    "c": 3,
-    "name": "Citrus Cocktail Bar",
-    "zone": "La Seu",
-    "tag": "Coctelería de autor",
-    "ages": "12",
-    "pic": 1,
-    "link": "https://citruscocktailbar.com/",
-    "desc": "Un pequeño salón de inspiración art déco en la calle Santo Cáliz. Pide una versión de tu clásico favorito y disfruta de una copa sin prisa."
-  },
-  {
-    "city": "V",
-    "c": 1,
-    "name": "Lamonarracha",
-    "zone": "Pla del Remei",
-    "tag": "Fusión japonesa",
-    "ages": "12",
-    "pic": 20,
-    "link": "https://lamonarracha.com/restaurantes/",
-    "desc": "Una de las aperturas de 2026 junto al Mercado de Colón. Gyozas, baos y nigiris para pedir al centro y probar un poco de todo."
-  },
-  {
-    "city": "V",
-    "c": 2,
-    "name": "Casa Montaña",
-    "zone": "El Cabanyal",
-    "tag": "Bodega y tapas",
-    "ages": "23",
-    "pic": 0,
-    "link": "https://www.emilianobodega.com/",
-    "desc": "Bodega histórica entre toneles en el barrio marinero. Acércate por las conservas, las habas y la selección de vinos."
-  },
-  {
-    "city": "V",
-    "c": 4,
-    "name": "Oven Club",
-    "zone": "Gran Vía",
-    "tag": "House y techno",
-    "ages": "1",
-    "pic": 12,
-    "link": "https://oven-club.es/",
-    "desc": "Club de electrónica en Gran Vía de les Germanies. Mira el cartel de la cabina antes de elegir sesión."
-  },
-  {
-    "city": "V",
-    "c": 3,
-    "name": "Café Madrid",
-    "zone": "Sant Francesc",
-    "tag": "Agua de Valencia",
-    "ages": "23",
-    "pic": 17,
-    "link": "https://myrhotels.com/coctelerias/cafe-madrid/",
-    "desc": "Una copa en el lugar donde nació el Agua de Valencia. Ideal para compartir una jarra y conocer la historia de la receta."
-  },
-  {
-    "city": "V",
-    "c": 1,
-    "name": "La Salita",
-    "zone": "Ruzafa",
-    "tag": "Menú degustación",
-    "ages": "23",
-    "pic": 26,
-    "link": "https://guide.michelin.com/mx/es/comunidad-valenciana/valencia/restaurante/la-salita-1192181",
-    "desc": "Begoña Rodrigo lleva la huerta valenciana a la alta cocina en una casa de Ruzafa. Una mesa para celebrar con tiempo."
-  },
-  {
-    "city": "V",
-    "c": 2,
-    "name": "Central Bar",
-    "zone": "El Mercat",
-    "tag": "Barra de mercado",
-    "ages": "13",
-    "pic": 15,
-    "link": "https://centralbar.es/",
-    "desc": "La barra de Ricard Camarena dentro del Mercado Central. Ve de día y pide uno de sus bocadillos de mercado."
-  },
-  {
-    "city": "V",
-    "c": 4,
-    "name": "Akuarela Playa",
-    "zone": "La Malvarrosa",
-    "tag": "Tardeo y clásicos",
-    "ages": "23",
-    "pic": 11,
-    "link": "https://www.smdgroup.club/es/nacho-quirante-quirante/club/akuarela",
-    "desc": "Una opción junto al mar para bailar antes de la noche. Busca las fechas de tardeo con éxitos de los 80, 90 y 2000."
+    "date": "2027-01-23T20:00",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "V",
@@ -220,7 +515,8 @@
     "pic": 7,
     "link": "https://enovalencia.com/producto/eventos/catas-y-degustaciones/cata-aperitivo-cerdena-4/",
     "desc": "Tres vinos de Cerdeña acompañados por tres tapas en la calle Chocomeli, 5. Una cata para abrir el apetito antes de cenar.",
-    "date": "2027-01-15T19:00"
+    "date": "2027-01-15T19:00",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "V",
@@ -232,95 +528,8 @@
     "pic": 16,
     "link": "https://thewineplace.es/categoria-producto/cata",
     "desc": "¿Sabe mejor el vino caro? Pon a prueba ideas sobre el vino en castellano e inglés en Almirante Cadarso, 14.",
-    "date": "2027-01-16T19:00"
-  },
-  {
-    "city": "S",
-    "c": 3,
-    "name": "Sybaris",
-    "zone": "Parte Vieja",
-    "tag": "Coctelería de autor",
-    "ages": "23",
-    "pic": 1,
-    "link": "https://sybariscocteleria.com/sybaris",
-    "desc": "Una barra de referencia en Perujoantxo para descubrir combinaciones de autor. Cuenta qué sabores prefieres y deja que te orienten."
-  },
-  {
-    "city": "S",
-    "c": 1,
-    "name": "Milla Lore 124",
-    "zone": "Ibaeta",
-    "tag": "Cocina contemporánea",
-    "ages": "12",
-    "pic": 6,
-    "link": "https://millalore124.es/",
-    "desc": "Un comedor de barrio en la avenida de Tolosa que ha llamado la atención de la Guía Michelin. Para explorar la carta de temporada fuera del centro."
-  },
-  {
-    "city": "S",
-    "c": 2,
-    "name": "Ganbara",
-    "zone": "Parte Vieja",
-    "tag": "Pintxos y setas",
-    "ages": "23",
-    "pic": 0,
-    "link": "https://sansebastianturismoa.eus/establecimientos/bar-ganbara/",
-    "desc": "Una parada en San Jerónimo para probar setas de temporada y elegir pintxos de la barra. Mejor ir con margen si quieres sitio."
-  },
-  {
-    "city": "S",
-    "c": 4,
-    "name": "GU",
-    "zone": "La Concha",
-    "tag": "Club frente al mar",
-    "ages": "12",
-    "pic": 10,
-    "link": "https://gusansebastian.com/night-club/",
-    "desc": "Baila en el edificio del Real Club Náutico con la bahía de fondo. Revisa las noches de club y el acceso antes de ir."
-  },
-  {
-    "city": "S",
-    "c": 3,
-    "name": "Arraun",
-    "zone": "Parte Vieja",
-    "tag": "Cócteles creativos",
-    "ages": "13",
-    "pic": 19,
-    "link": "https://www.arteliquido.net/drinks-trip/arraun-cocktail-bar/",
-    "desc": "Un local pequeño en la calle Ángel para pasar de los pintxos a los cócteles. Pide una mezcla de la casa."
-  },
-  {
-    "city": "S",
-    "c": 1,
-    "name": "Amelia",
-    "zone": "La Concha",
-    "tag": "Menú degustación",
-    "ages": "23",
-    "pic": 26,
-    "link": "https://www.ameliarestaurant.com/",
-    "desc": "La propuesta de Paulo Airaudo para una ocasión especial. Consulta el precio del menú y las opciones de maridaje antes de reservar."
-  },
-  {
-    "city": "S",
-    "c": 2,
-    "name": "Antonio Bar",
-    "zone": "Centro",
-    "tag": "Pintxos al momento",
-    "ages": "23",
-    "pic": 15,
-    "link": "https://sansebastianturismoa.eus/establecimientos/antonio-bar/",
-    "desc": "La tortilla de la calle Bergara es un buen motivo para empezar la ruta. Sigue con un pintxo caliente hecho al momento."
-  },
-  {
-    "city": "S",
-    "c": 4,
-    "name": "Bataplan",
-    "zone": "La Concha",
-    "tag": "Pista y sesiones DJ",
-    "ages": "1",
-    "pic": 12,
-    "link": "https://sansebastianturismoa.eus/establecimientos/bataplan-disco/",
-    "desc": "Un clásico del paseo de La Concha para acabar la noche. El ambiente cambia según la sesión, así que consulta la programación."
+    "date": "2027-01-16T19:00",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "S",
@@ -330,9 +539,10 @@
     "tag": "Taller de cocina · 82 €",
     "ages": "123",
     "pic": 28,
-    "link": "https://sansebastianturismoa.eus/agenda/taller-de-cocina-homenaje-a-donosti/",
-    "desc": "Tres horas en cocina para preparar platos de restaurantes emblemáticos de la ciudad antes del Día de San Sebastián.",
-    "date": "2027-01-14T18:00"
+    "link": "https://shop.bculinaryclub.com/es/1733-homenaje-a-donosti.html",
+    "desc": "Tres horas en cocina para preparar platos de restaurantes emblemáticos de la ciudad antes del Día de San Sebastián. Comprueba con BCC si quedan plazas o hay lista de espera.",
+    "date": "2027-01-14T18:00",
+    "reviewed": "2026-12-29"
   },
   {
     "city": "S",
@@ -342,8 +552,48 @@
     "tag": "Taller de cocina · 76 €",
     "ages": "123",
     "pic": 25,
-    "link": "https://sansebastianturismoa.eus/agenda/taller-de-cocina-especial-bacalao/",
-    "desc": "Aprende a trabajar el bacalao con distintas técnicas y elaboraciones. El taller termina a las 20:30.",
-    "date": "2027-01-22T18:00"
+    "link": "https://shop.bculinaryclub.com/es/1741-especial-producto-bacalao.html",
+    "desc": "Aprende a trabajar el bacalao con distintas técnicas y elaboraciones. El taller termina a las 20:30. Comprueba con BCC si quedan plazas o hay lista de espera.",
+    "date": "2027-01-22T18:00",
+    "reviewed": "2026-12-29"
+  },
+  {
+    "city": "S",
+    "name": "Arroces del mundo",
+    "date": "2027-01-21T18:00",
+    "zone": "GOe",
+    "tag": "Taller de cocina · 75 €",
+    "pic": 6,
+    "link": "https://shop.bculinaryclub.com/es/1734-taller-de-cocina-internacional-arroces-del-mundo.html",
+    "desc": "Taller de dos horas y media sobre técnicas para cocinar arroz en la avenida de Navarra, 9. Comprueba con BCC si quedan plazas o hay lista de espera.",
+    "reviewed": "2026-12-29",
+    "c": 5,
+    "ages": "123"
+  },
+  {
+    "city": "V",
+    "name": "Valencia frente al mundo",
+    "date": "2027-01-09T19:00",
+    "zone": "The Wine Place",
+    "tag": "Cata bilingüe · 40 €",
+    "pic": 7,
+    "link": "https://thewineplace.es/categoria-producto/cata",
+    "desc": "Contrasta la bobal y otras uvas valencianas con vinos internacionales en Almirante Cadarso, 14. Cata en castellano e inglés.",
+    "reviewed": "2026-12-29",
+    "c": 5,
+    "ages": "123"
+  },
+  {
+    "city": "M",
+    "name": "Curso de Cata Inicial",
+    "zone": "Vino & Compañía",
+    "date": "2027-01-15T20:00",
+    "pic": 16,
+    "tag": "Iniciación al vino",
+    "desc": "Aprende a identificar aromas y sabores en una sesión para principiantes en la plaza de Olavide, 5. Duración de dos horas.",
+    "link": "https://vinoycompania.com/eventos/curso-de-cata-inicial-100/",
+    "reviewed": "2026-12-29",
+    "c": 5,
+    "ages": "123"
   }
 ]

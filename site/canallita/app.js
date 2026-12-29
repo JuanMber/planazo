@@ -78,18 +78,22 @@ function show(html){
  modal.scrollTop=0
 }
 modal.onclick=e=>{if(e.target===modal&&e.clientX<modal.getBoundingClientRect().left)modal.close()}
-const sources={newtable:'NewTable',wine:'The Wine Place',vino:'Vino & Compañía',turismo:'San Sebastián Turismo',akuarela:'Clubs in Valencia',tardeo:'Lost in World',cocktails:'Top Cocktail Bars'}
+function credit(p){
+ if(p.source==='madrid-open')return 'Ayuntamiento de Madrid · <a target="_blank" rel="noopener" href="https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100/information">Agenda municipal</a> · <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>. Selección y adaptación de Canallita.'+(p.updated?' Actualización de origen '+p.updated+'.':'')+' Consulta '+p.reviewed+'.'
+ if(!p.reviewed)return 'Consulta la fuente para confirmar la información.'
+ return 'Selección de Canallita · '+(p.link.includes('instagram.com')?'Perfil del local':'Fuente directa')+' · '+p.reviewed.split('-').reverse().join('/')
+}
 function detail(n){
  const p=data[n],where=$('#location span').textContent
  past=[p.id,...past.filter(id=>p.id!==id)].slice(0,80);save('past',past)
  const map='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((p.date?p.zone:p.name)+' '+where)
  const msg='¿Nos apuntamos? '+p.name+' · '+p.zone+', '+where+' '+date(p)+'\n'+p.link+'\nMás planes en '+new URL('./',location.href)
  show(`<img src="img/${p.pic}.webp" alt=""><div class="box"><h2>${p.name}</h2><small>${p.zone} · ${where} · ${p.tag}</small>${p.date?'<strong>'+date(p)+' · '+p.date.slice(0,4)+'</strong>':''}<p>${p.desc}</p>
- <small>${p.source?'Agenda automática · '+sources[p.source]+'<br>':''}Foto ilustrativa. Consulta disponibilidad${p.c===4?' y condiciones de acceso':''} en origen.</small>
- <a class="cta" target="_blank" rel="noopener" href="${p.link}">Ver ${p.date?'evento':'fuente'} ${icon('arrow-up-right')}</a>
+ <small>${credit(p)}<br>Foto ilustrativa. Consulta disponibilidad${p.c===4?' y condiciones de acceso':''} en origen.</small>
+ <a class="cta" target="_blank" rel="noopener" href="${p.link}">Ver ${p.date?'evento':p.link.includes('instagram.com')?'perfil en Instagram':'web del local'} ${icon('arrow-up-right')}</a>
  <div class="between"><a target="_blank" rel="noopener" href="${map}">${icon('map-pin')} Mapa</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${icon('share-2')} WhatsApp</a>${heart(p)}</div></div>`)
 }
-$('#info').onclick=()=>show(`<div class="box"><h2>Cómo elegimos</h2><p>Selección editorial de aperturas, barras reconocidas y clásicos locales. Contrastamos fichas de locales y organizadores con guías como Michelin, Repsol y las oficinas de turismo.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Selección inicial del 29 de diciembre de 2026 y revisión diaria de agendas y guías. Las fichas automáticas llevan el nombre de la fuente. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
+$('#info').onclick=()=>show(`<div class="box"><h2>Cómo elegimos</h2><p>Buscamos lugares con una propuesta reconocible, desde una barra de pintxos hasta una sala de baile. Revisamos la ubicación y la oferta del local antes de recomendarlo. Las fichas enlazan con el establecimiento o el organizador.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Wikidata aporta sugerencias para revisión editorial. Solo la agenda abierta del Ayuntamiento de Madrid puede añadir eventos de forma automática. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. <a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noopener">Wikidata · CC0</a>. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
 const embedded=window.parent!==window
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone
 const installURL=new URL('./',location.href).href
