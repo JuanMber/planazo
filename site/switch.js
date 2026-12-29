@@ -35,6 +35,6 @@
      }
    })
  }
- if(installed||window.parent!==window)bar.querySelector('button').remove()
+ if(installed||window.parent!==window)bar.querySelector('button')?.remove()
  else addEventListener('appinstalled',()=>bar.querySelector('button')?.remove())
 })()

@@ -90,8 +90,65 @@ function detail(n){
  <div class="between"><a target="_blank" rel="noopener" href="${map}">${icon('map-pin')} Mapa</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${icon('share-2')} WhatsApp</a>${heart(p)}</div></div>`)
 }
 $('#info').onclick=()=>show(`<div class="box"><h2>Cómo elegimos</h2><p>Selección editorial de aperturas, barras reconocidas y clásicos locales. Contrastamos fichas de locales y organizadores con guías como Michelin, Repsol y las oficinas de turismo.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Selección inicial del 29 de diciembre de 2026 y revisión diaria de agendas y guías. Las fichas automáticas llevan el nombre de la fuente. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
-$('#install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;return}show('<div class="box"><h2>Instalar Canallita</h2><p>En Android abre este enlace en Chrome, fuera de otras apps. En Safari, toca Compartir y elige «Añadir a pantalla de inicio». En Chrome, abre el menú y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio».</p></div>')}
+const embedded=window.parent!==window
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone
+const installURL=new URL('./',location.href).href
+let installedHere=standalone&&!embedded
+function hideInstall(){
+ installedHere=true
+ installPrompt=null
+ document.querySelectorAll('#install,.apps button').forEach(button=>button.remove())
+}
+function installHelp(title='Instalar Canallita',note=''){
+ const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
+ const steps=ios?'En Safari, pulsa <b>Compartir</b> y elige <b>Añadir a pantalla de inicio</b>.':'En Chrome, abre el menú <b>⋮</b> y elige <b>Añadir a pantalla de inicio</b>. Si aparece <b>Instalar aplicación</b>, selecciónalo y confirma.'
+ show(`<div class="box" id="installHelp"><h2>${title}</h2>
+ ${note?'<p role="status">'+note+'</p>':''}
+ ${embedded?'<p>Para tener un icono independiente, abre primero Canallita en el navegador.</p><a class="cta" target="_blank" rel="noopener" href="'+installURL+'">Abrir en el navegador '+icon('arrow-up-right')+'</a>':''}
+ <p>${steps}</p>
+ <small>Si no ves esa opción, copia el enlace y ábrelo en una pestaña normal del navegador.</small>
+ <button class="pill" id="copyInstall">Copiar enlace</button></div>`)
+ $('#copyInstall').onclick=async e=>{
+   const button=e.currentTarget
+   try{await navigator.clipboard.writeText(installURL);button.textContent='Enlace copiado'}
+   catch{
+     const input=document.createElement('input')
+     input.readOnly=true
+     input.value=installURL
+     input.setAttribute('aria-label','Enlace de Canallita')
+     button.replaceWith(input)
+     input.select()
+   }
+ }
+}
+async function requestInstallation(){
+ if(installedHere)return
+ const event=installPrompt
+ if(embedded||!event)return installHelp()
+ installPrompt=null
+ // Mantener una vía manual visible incluso si Chrome no resuelve la solicitud.
+ installHelp('Instalar Canallita','Si Chrome muestra una solicitud, pulsa Instalar. Si no aparece, sigue estos pasos.')
+ const panel=$('#installHelp')
+ try{
+   const result=await event.prompt()
+   const choice=result?.outcome?result:await event.userChoice
+   if(!modal.open||$('#installHelp')!==panel)return
+   if(choice?.outcome==='accepted'){
+     panel.innerHTML='<h2>Solicitud aceptada</h2><p role="status">Chrome está preparando la instalación de Canallita.</p>'
+   }else installHelp('Instalación pendiente','Puedes instalar Canallita más adelante desde el menú del navegador.')
+ }catch{
+   if(modal.open&&$('#installHelp')===panel)installHelp('Instalar Canallita','El navegador no ha podido abrir la instalación automática.')
+ }
+}
+if(installedHere)hideInstall()
+else{
+ document.querySelectorAll('#install,.apps button').forEach(button=>button.onclick=requestInstallation)
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
+ window.addEventListener('appinstalled',()=>{
+   hideInstall()
+   if(modal.open&&$('#installHelp'))$('#installHelp').innerHTML='<h2>Canallita instalada</h2><p>Ya puedes abrirla desde el menú de aplicaciones.</p>'
+ })
+}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(r=>{
  let controlled=navigator.serviceWorker.controller?.scriptURL===new URL('sw.js',location.href).href
  const prompt=()=>{if(!r.waiting||!r.active)return;$('#update').hidden=false;$('#update button').onclick=()=>r.waiting.postMessage('install')}
