@@ -20,8 +20,9 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest && python3 editorial.py
       - run: python3 agenda.py
-      - run: sed -i "s/BUILD_ID/$GITHUB_SHA/" site/sw.js
+      - run: sed -i "s/BUILD_ID/${{ hashFiles('site/**', '!site/data.json') }}/" site/sw.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

@@ -1,0 +1,53 @@
+{
+  "events": [
+    {
+      "city": "valencia",
+      "slug": "rembrandt",
+      "title": "Rembrandt en familia",
+      "venue": "CaixaForum València",
+      "sourceName": "CaixaForum València",
+      "link": "https://caixaforum.org/es/valencia/p/visita-taller-familiar-a-rembrandt-valencia",
+      "verified": "2026-12-29",
+      "cat": "Museos y talleres",
+      "img": "art",
+      "lo": 6,
+      "reservation": true,
+      "desc": "Visita y taller de grabado en valenciano. Dos horas para experimentar con luces y sombras. El adulto acompañante también debe reservar entrada.",
+      "sessions": [
+        "2026-12-29 11:30",
+        "2026-12-30 11:30",
+        "2027-01-03 11:30",
+        "2027-01-10 11:30",
+        "2027-01-17 11:30",
+        "2027-01-24 11:30",
+        "2027-01-31 11:30",
+        "2027-02-07 11:30"
+      ]
+    },
+    {
+      "city": "valencia",
+      "slug": "rembrandt",
+      "title": "Rembrandt en familia",
+      "venue": "CaixaForum València",
+      "sourceName": "CaixaForum València",
+      "link": "https://caixaforum.org/es/valencia/p/visita-taller-familiar-a-rembrandt-valencia",
+      "verified": "2026-12-29",
+      "cat": "Museos y talleres",
+      "img": "art",
+      "lo": 6,
+      "reservation": true,
+      "desc": "Visita y taller de grabado en castellano. Dos horas para experimentar con luces y sombras. El adulto acompañante también debe reservar entrada.",
+      "sessions": [
+        "2026-12-29 17:30",
+        "2026-12-30 17:30",
+        "2027-01-03 17:30",
+        "2027-01-10 17:30",
+        "2027-01-17 17:30",
+        "2027-01-24 17:30",
+        "2027-01-31 17:30",
+        "2027-02-07 17:30"
+      ]
+    }
+  ],
+  "cancelled": []
+}

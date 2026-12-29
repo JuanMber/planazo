@@ -1,3 +1,4 @@
+from editorial import apply_agenda
 """Madrid family events from public feeds and reviewed listings."""
 from ampliacion import playgrounds, programme
 from ciudades import regional_agendas
@@ -53,6 +54,7 @@ for plan in madrid:
                     desc=plan['desc'].replace('&amp;gt;', ''), reviewed='29 dic 2026',
                     sourceName='Ayuntamiento de Madrid y Matadero Madrid')
 madrid.extend(programme('madrid',checked.date().isoformat()))
+apply_agenda(madrid,cities,checked.date().isoformat())
 data = dict(source=url, checked=checked.isoformat(), items=madrid,
             cities=cities, unavailable=unavailable, playgrounds=playgrounds())
 pathlib.Path('site/data.json').write_text(json.dumps(data, ensure_ascii=False))

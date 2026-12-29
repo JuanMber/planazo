@@ -300,6 +300,7 @@ function holiday(){
 function sourceLabel(p){
  if(p.flex&&!p.city) return 'Turismo de Madrid · Consulta del 29 dic 2026'
  if(p.id==='museo') return 'MNCN · Consulta del 29 dic 2026'
+ if(p.verified) return p.sourceName+' · Revisión con IA del '+fmt(p.verified,{day:'numeric',month:'short',year:'numeric'})
  if(p.reviewed) return p.sourceName+' · Revisión manual del '+p.reviewed
  const stale=Date.now()-Date.parse(db.checked)>43200000 || !all.some(item=>item.id===p.id)
  return (p.sourceName||'Ayuntamiento de Madrid')+' · '+(stale?'Sin verificar':'Datos del '+stamp())
@@ -313,7 +314,7 @@ function about(){
  <p>Revisamos a mano los paseos de esMadrid, las sesiones de Matadero y del Museo Nacional de Ciencias Naturales y las funciones de Grupo Smedia.</p>`:`<p>${city==='valencia'?'Consultamos los datos abiertos del Institut Valencià de Cultura (CC BY) y revisamos talleres del IVAM y CaixaForum. Contrastamos el catálogo de Escalante con sesiones para público general revisadas a mano. Los paseos proceden de Visit València.':'Consultamos la agenda y la API de Kulturklik (Open Data Euskadi), revisamos talleres de Cristina Enea y contrastamos funciones con Donostia Kultura. Los paseos proceden de San Sebastián Turismo.'}</p>
  <p>Revisamos a mano los programas municipales y los planes permanentes. Los puntos de juego proceden del catálogo de datos abiertos de cada ayuntamiento.</p>
  <p>${db?.cities?.[city]&&!db.unavailable?.includes(city)?'Última consulta del catálogo · '+stamp():'Catálogo temporalmente sin verificar'}. Comprueba los horarios de las visitas permanentes con cada centro.</p>`}
- <p>Las fotos son ilustrativas. Las edades y los espacios son orientativos. Calculamos la distancia desde ${cities[city].center} y el precio para dos adultos y tus peques.</p>
+ <p>Un agente de IA revisa también las agendas oficiales. Sus fichas indican la fecha de consulta. Las fotos son ilustrativas. Las edades y los espacios son orientativos. Calculamos la distancia desde ${cities[city].center} y el precio para dos adultos y tus peques.</p>
  <p>Planazo es gratis. Identificaremos cualquier enlace de afiliación o destacado de pago.</p>
  <a href="photos.txt" target="_blank">Fotos de Unsplash</a>`)
 }
