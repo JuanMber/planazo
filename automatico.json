@@ -17,7 +17,7 @@
         "2027-01-10 11:00"
       ],
       "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": false,
       "price": null,
       "lo": 4,
@@ -33,11 +33,10 @@
       "img": "science",
       "slug": "carnaval-de-animales",
       "sessions": [
-        "2026-12-29 12:00",
         "2026-12-30 12:00"
       ],
       "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": false,
       "price": null,
       "lo": 4,
@@ -61,7 +60,7 @@
         "2027-01-10 13:00"
       ],
       "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": false,
       "price": null,
       "lo": 8
@@ -76,13 +75,12 @@
       "img": "science",
       "slug": "pon-cara-de-dinosaurio",
       "sessions": [
-        "2026-12-29 13:00",
         "2026-12-30 13:00",
         "2027-01-17 13:00",
         "2027-01-24 13:00"
       ],
       "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": false,
       "price": null,
       "lo": 4,
@@ -122,12 +120,11 @@
       "img": "art",
       "slug": "bichito-sonoro-taller-familiar",
       "sessions": [
-        "2026-12-29 12:00",
         "2026-12-30 12:00",
         "2027-01-03 12:00"
       ],
       "desc": "Actividad familiar en el IVAM.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": true,
       "price": null,
       "lo": 4
@@ -146,7 +143,7 @@
         "2027-01-09 17:30"
       ],
       "desc": "Actividad familiar en el IVAM. En castellano / valenciano.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": true,
       "price": null,
       "lo": 3,
@@ -165,7 +162,7 @@
         "2027-01-02 11:00"
       ],
       "desc": "Actividad de la Fundación Cristina Enea.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": false,
       "price": null
     },
@@ -182,7 +179,7 @@
         "2027-01-03 11:00"
       ],
       "desc": "Actividad de la Fundación Cristina Enea.",
-      "verified": "2026-12-29",
+      "verified": "2026-12-30",
       "reservation": false,
       "price": null
     },
@@ -199,8 +196,8 @@
         "2027-01-04 11:00"
       ],
       "desc": "Actividad de la Fundación Cristina Enea.",
-      "verified": "2026-12-29",
-      "reservation": false,
+      "verified": "2026-12-30",
+      "reservation": true,
       "price": null
     },
     {
@@ -216,8 +213,8 @@
         "2026-12-30 11:00"
       ],
       "desc": "Actividad de la Fundación Cristina Enea.",
-      "verified": "2026-12-29",
-      "reservation": false,
+      "verified": "2026-12-30",
+      "reservation": true,
       "price": null
     },
     {
@@ -238,6 +235,41 @@
       "price": null,
       "lo": 3,
       "hi": 6
+    },
+    {
+      "city": "madrid",
+      "sourceName": "Museo Nacional de Ciencias Naturales",
+      "link": "https://www.mncn.csic.es/es/visita-el-mncn/actividades/experimentarea-descubriendo-la-biodiversidad-de-madrid",
+      "title": "Experimentárea descubriendo la biodiversidad de Madrid",
+      "venue": "Museo Nacional de Ciencias Naturales",
+      "cat": "Museos y talleres",
+      "img": "science",
+      "slug": "experimentarea-descubriendo-la-biodiversidad-de-madrid",
+      "sessions": [
+        "2026-12-30 11:00"
+      ],
+      "desc": "Actividad familiar en el Museo Nacional de Ciencias Naturales. Duración de 50 minutos. Tarifa familiar de 30 €. Consulta las condiciones del grupo.",
+      "verified": "2026-12-30",
+      "reservation": false,
+      "price": null,
+      "lo": 8
+    },
+    {
+      "city": "donostia",
+      "sourceName": "Fundación Cristina Enea",
+      "link": "https://www.cristinaenea.eus/es/agenda/11860-uliako-gautxoriak",
+      "title": "Uliako gautxoriak",
+      "venue": "Aparcamiento de Ulía",
+      "cat": "Aire libre y naturaleza",
+      "img": "trees",
+      "slug": "11860-uliako-gautxoriak",
+      "sessions": [
+        "2027-01-16 18:45"
+      ],
+      "desc": "Actividad de la Fundación Cristina Enea. Fianza de 2 €.",
+      "verified": "2026-12-30",
+      "reservation": true,
+      "price": null
     }
   ],
   "cancelled": []
