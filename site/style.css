@@ -107,3 +107,20 @@ article{container-type:inline-size}
 .passCount:hover{background:var(--teal);color:white}
 
 .apps{background:#00786e;color:white}.apps .wrap{display:flex;align-items:center;justify-content:space-between;height:36px}.apps a,.apps button,.apps a:hover,.apps button:hover{font:650 13px DM,sans-serif;color:white}.apps a:hover,.apps button:hover{text-decoration:underline}
+
+.astravon-studio {
+  display: block;
+  width: 168px;
+  max-width: 100%;
+  margin: 24px auto;
+  border-radius: 14px;
+  flex: none;
+  line-height: 0;
+}
+.astravon-studio img, .astravon-studio svg { display: block; width: 100%; height: auto; }
+.astravon-studio:focus-visible { outline: 3px solid #00694b; outline-offset: 4px; box-shadow: 0 0 0 4px white; }
+@media (hover: hover) {
+  .astravon-studio:hover { box-shadow: 0 0 0 2px #6fd991, 0 5px 16px #081e1726; }
+}
+footer:has(+ .astravon-studio){padding-bottom:0;margin-bottom:0}
+.astravon-studio{margin-bottom:40px}

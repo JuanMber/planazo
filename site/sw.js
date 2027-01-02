@@ -1,5 +1,5 @@
 const cacheName='planazo-BUILD_ID'
-self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','index.html','switch.js','app.js','style.css','madrid.svg','icons.svg','logo.svg','data.json','fonts/dm-sans-latin-wght-normal.woff2','fonts/nunito-latin-wght-normal.woff2'].map(path=>new Request(path,{cache:'reload'})))))
+self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(['./','index.html','switch.js','app.js','style.css','madrid.svg','icons.svg','logo.svg','astravon.svg','data.json','fonts/dm-sans-latin-wght-normal.woff2','fonts/nunito-latin-wght-normal.woff2'].map(path=>new Request(path,{cache:'reload'})))))
 self.onmessage=e=>{if(e.data==='install')self.skipWaiting()}
 self.onactivate=e=>e.waitUntil((async()=>{
  for(const key of await caches.keys())if(key.startsWith('planazo-')&&key!==cacheName)await caches.delete(key)
