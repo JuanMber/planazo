@@ -122,5 +122,9 @@ article{container-type:inline-size}
 @media (hover: hover) {
   .astravon-studio:hover { box-shadow: 0 0 0 2px #6fd991, 0 5px 16px #081e1726; }
 }
-footer:has(+ .astravon-studio){padding-bottom:0;margin-bottom:0}
-.astravon-studio{margin-bottom:40px}
+footer:has(+ #studio:not([hidden])){padding-bottom:0;margin-bottom:0}
+#studio:not([hidden]){display:flow-root;min-height:100px;padding-bottom:env(safe-area-inset-bottom,0px)}
+a.astravon-studio{transition:none}
+dialog:has(> .astravon-studio){padding-bottom:0}
+dialog .astravon-studio img{margin:0;border-radius:0}
+body:has(aside:not([hidden])) #studio{padding-bottom:calc(160px + env(safe-area-inset-bottom,0px))}

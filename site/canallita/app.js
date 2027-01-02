@@ -52,6 +52,7 @@ function hero(){
 }
 function step(n){slide=(slide+n+feature.length)%feature.length;render()}
 function render(){
+ $('#studio').hidden=tab!==0
  $('nav').innerHTML=tabs.map((t,i)=>`<button onclick="go(${i})" class="${i===tab?'active':''}">${icon(['compass','heart','history'][i])}${t}</button>`).join('')
  $('#cats').innerHTML=cats.map((c,i)=>`<button aria-pressed="${i===cat}" class="${i===cat?'active':''}" onclick="cat=${i};render()">${icon(symbols[i])}${c}</button>`).join('')
  const list=tab===1?likes:past
@@ -93,7 +94,10 @@ function detail(n){
  <a class="cta" target="_blank" rel="noopener" href="${p.link}">Ver ${p.date?'evento':p.link.includes('instagram.com')?'perfil en Instagram':'web del local'} ${icon('arrow-up-right')}</a>
  <div class="between"><a target="_blank" rel="noopener" href="${map}">${icon('map-pin')} Mapa</a><a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">${icon('share-2')} WhatsApp</a>${heart(p)}</div></div>`)
 }
-$('#info').onclick=()=>show(`<div class="box"><h2>Cómo elegimos</h2><p>Buscamos lugares con una propuesta reconocible, desde una barra de pintxos hasta una sala de baile. Revisamos la ubicación y la oferta del local antes de recomendarlo. Las fichas enlazan con el establecimiento o el organizador.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Wikidata aporta sugerencias para revisión editorial. Solo la agenda abierta del Ayuntamiento de Madrid puede añadir eventos de forma automática. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. <a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noopener">Wikidata · CC0</a>. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
+$('#info').onclick=()=>{
+ show(`<div class="box"><h2>Cómo elegimos</h2><p>Buscamos lugares con una propuesta reconocible, desde una barra de pintxos hasta una sala de baile. Revisamos la ubicación y la oferta del local antes de recomendarlo. Las fichas enlazan con el establecimiento o el organizador.</p><p>La edad cambia el orden según nuestra sugerencia de ambiente. Puedes ver todos los planes. Cada sala fija sus condiciones de acceso.</p><p>Wikidata aporta sugerencias para revisión editorial. Solo la agenda abierta del Ayuntamiento de Madrid puede añadir eventos de forma automática. Los eventos se ocultan al comenzar. Confirma los datos antes de salir.</p><small>Sin posiciones de pago. <a href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noopener">Wikidata · CC0</a>. Fotos ilustrativas de <a href="fotos.txt">Unsplash</a>. Las preferencias se guardan en este dispositivo.</small></div>`)
+ showStudio(modal.querySelector('.box'))
+}
 const embedded=window.parent!==window
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone
 const installURL=new URL('./',location.href).href

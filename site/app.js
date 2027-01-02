@@ -204,6 +204,7 @@ function passPicker(p,n){
 }
 
 function render(){
+ $('#studio').hidden=tab!==0
  showCity()
  $('nav').innerHTML=nav.map((v,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})">${icon(['compass','heart','history'][i])}${v}</button>`).join('')
  $('#family').innerHTML=icon('map-pin')+cities[city].name+'<span>'+icon('users-round')+(ages.length>2?ages.length+' peques':ages.join(', '))+' '+(ages.length>2?'':ages.length===1&&ages[0]===1?'año':'años')+'</span>'+icon('chevron-down')
@@ -314,6 +315,7 @@ function about(){
  <p>Un agente de IA revisa también las agendas oficiales. Sus fichas indican la fecha de consulta. Las fotos son ilustrativas. Las edades y los espacios son orientativos. Calculamos la distancia desde ${cities[city].center} y el precio para dos adultos y tus peques.</p>
  <p>Planazo es gratis. Identificaremos cualquier enlace de afiliación o destacado de pago.</p>
  <a href="photos.txt" target="_blank">Fotos de Unsplash</a>`)
+ showStudio(modal)
 }
 let installer,reg
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e})

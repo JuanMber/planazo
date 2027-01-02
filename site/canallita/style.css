@@ -26,5 +26,8 @@ dialog{background:var(--paper);color:var(--ink);border:0;border-radius:24px;padd
 @media (hover: hover) {
   .astravon-studio:hover { box-shadow: 0 0 0 2px #6fd991, 0 5px 16px #081e1726; }
 }
-footer:has(+ .astravon-studio){padding-bottom:0;margin-bottom:0}
-.astravon-studio{margin-bottom:40px}
+footer:has(+ #studio:not([hidden])){padding-bottom:0;margin-bottom:0}
+#studio:not([hidden]){display:flow-root;min-height:100px;padding-bottom:env(safe-area-inset-bottom,0px)}
+a.astravon-studio{transition:none}
+.box:has(> .astravon-studio){padding-bottom:0}
+body:has(#update:not([hidden])) #studio{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}

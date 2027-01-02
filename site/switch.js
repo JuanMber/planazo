@@ -38,3 +38,11 @@
  if(installed||window.parent!==window)bar.querySelector('button')?.remove()
  else addEventListener('appinstalled',()=>bar.querySelector('button')?.remove())
 })()
+
+// El pie mantiene su espacio mientras la firma está en el diálogo informativo.
+function showStudio(container){
+ const slot=document.getElementById('studio')
+ const seal=slot.querySelector('.astravon-studio')
+ container.append(seal)
+ container.closest('dialog').addEventListener('close',()=>slot.append(seal),{once:true})
+}
